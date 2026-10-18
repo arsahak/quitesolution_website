@@ -1,0 +1,30 @@
+export const siteConfig = {
+  name: "QuiteSolution",
+  tagline: "We build what's next",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.quitesolution.com").replace(/\/$/, ""),
+  title: "QuiteSolution — Software, AI & Product Development Studio",
+  description:
+    "QuiteSolution is a software studio that designs, builds, and scales SaaS platforms, AI & RAG-powered products, and web and mobile apps — from first idea to production.",
+  keywords: [
+    "QuiteSolution",
+    "software development company",
+    "software agency Bangladesh",
+    "SaaS development",
+    "AI development",
+    "RAG chatbot development",
+    "web application development",
+    "mobile app development",
+    "Next.js development",
+    "full-stack development",
+  ],
+  location: "Dhaka, Bangladesh",
+  email: "arsahakbd@gmail.com",
+  phone: "+8801792843207",
+  phoneDisplay: "+880 1792-843207",
+  socials: {
+    linkedin: "https://www.linkedin.com/in/arsahak",
+    facebook: "https://facebook.com/arsahak",
+    instagram: "https://instagram.com/arsahak",
+    x: "https://x.com/arsahak",
+  },
+};
