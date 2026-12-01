@@ -18,6 +18,15 @@ export const siteConfig = {
     "full-stack development",
   ],
   location: "Dhaka, Bangladesh",
+  address: {
+    street: "House 154, Road 19, Block K",
+    area: "South Banasree, Khilgaon",
+    locality: "Rampura",
+    city: "Dhaka",
+    postalCode: "1219",
+    country: "Bangladesh",
+    countryCode: "BD",
+  },
   email: "arsahakbd@gmail.com",
   phone: "+8801792843207",
   phoneDisplay: "+880 1792-843207",
@@ -25,6 +34,5 @@ export const siteConfig = {
     linkedin: "https://www.linkedin.com/in/arsahak",
     facebook: "https://facebook.com/arsahak",
     instagram: "https://instagram.com/arsahak",
-    x: "https://x.com/arsahak",
   },
 };

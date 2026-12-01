@@ -11,10 +11,10 @@ import {
   LuLoaderCircle,
   LuMail,
   LuMessageCircle,
-  LuSparkles,
   LuX,
 } from "react-icons/lu";
 import { FaWhatsapp } from "react-icons/fa6";
+import { Eyebrow } from "@/component/ui/SectionHeader";
 import { siteConfig } from "@/lib/site";
 
 const CONTACT_EMAIL = siteConfig.email;
@@ -97,7 +97,7 @@ const LetsTalk = () => {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative overflow-hidden bg-[linear-gradient(135deg,#fbb836_0%,#f7801f_48%,#f0601a_100%)] py-20 text-ink sm:py-24 lg:py-28"
+      className="relative overflow-hidden bg-[linear-gradient(135deg,#fbb836_0%,#f7801f_48%,#f0601a_100%)] pb-16 pt-32 text-ink sm:pb-24 sm:pt-40 lg:pb-28 lg:pt-44"
     >
       <div
         aria-hidden="true"
@@ -114,22 +114,15 @@ const LetsTalk = () => {
 
       <div className="relative mx-auto grid w-full max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16 lg:px-10">
         <div className="flex flex-col lg:py-4">
-          <div className="mb-5 flex items-center gap-4 sm:mb-8">
-            <p className="shrink-0 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-ink/80">
-              07 / Start a conversation
-            </p>
-            <span aria-hidden="true" className="h-px flex-1 bg-ink/15" />
+          <div className="mb-6">
+            <Eyebrow tone="brand">Contact us</Eyebrow>
           </div>
-
-          <span className="mb-5 grid size-14 place-items-center rounded-2xl bg-ink text-brand-amber shadow-[0_14px_30px_-14px_rgba(17,13,7,0.6)] sm:mb-7">
-            <LuSparkles aria-hidden="true" className="size-6" />
-          </span>
           <h2
             id="contact-heading"
-            className="max-w-xl text-[clamp(3.2rem,6vw,5.7rem)] font-semibold leading-[0.92] tracking-[-0.07em]"
+            className="max-w-xl text-[40px] font-medium leading-[1.08] tracking-[-0.035em] sm:text-[52px] lg:text-[60px]"
           >
             Have an idea?
-            <span className="block underline decoration-white decoration-[0.09em] underline-offset-[0.14em]">Let&apos;s build it.</span>
+            <span className="block text-white">Let&apos;s build it.</span>
           </h2>
           <p className="mt-5 max-w-lg text-base leading-7 text-ink/75 sm:mt-7 sm:text-lg sm:leading-8">
             Tell us what you are planning, improving, or still figuring out.
@@ -154,16 +147,16 @@ const LetsTalk = () => {
             })}
           </ul>
 
-          <div className="mt-6 grid grid-cols-[1.3fr_1fr] gap-4 sm:mt-10 sm:gap-5 lg:mt-auto">
+          <div className="mt-8 grid gap-3 sm:mt-10 sm:grid-cols-2 lg:mt-auto lg:grid-cols-1">
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="group flex min-w-0 items-center gap-2.5 rounded-2xl border border-ink/10 bg-white/35 p-3 transition-colors hover:bg-white/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              className="group flex min-w-0 items-center gap-3 rounded-[20px] border border-ink/10 bg-white/40 p-3.5 transition-colors hover:bg-white/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
-              <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-ink text-brand-amber">
-                <LuMail aria-hidden="true" className="size-3.5" />
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-ink text-brand-amber">
+                <LuMail aria-hidden="true" className="size-4" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block font-mono text-[9px] uppercase tracking-[0.14em] text-ink/60">
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/60">
                   Email directly
                 </span>
                 <span className="mt-1 block truncate text-sm font-medium text-ink">
@@ -176,13 +169,13 @@ const LetsTalk = () => {
               href={WHATSAPP_HREF}
               target="_blank"
               rel="noreferrer"
-              className="group flex min-w-0 items-center gap-2.5 rounded-2xl border border-ink/10 bg-white/35 p-3 transition-colors hover:bg-white/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              className="group flex min-w-0 items-center gap-3 rounded-[20px] border border-ink/10 bg-white/40 p-3.5 transition-colors hover:bg-white/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
-              <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-ink text-brand-amber">
-                <FaWhatsapp aria-hidden="true" className="size-3.5" />
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-ink text-brand-amber">
+                <FaWhatsapp aria-hidden="true" className="size-4" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block font-mono text-[9px] uppercase tracking-[0.14em] text-ink/60">
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/60">
                   WhatsApp
                 </span>
                 <span className="mt-1 block truncate text-sm font-medium text-ink">
@@ -192,13 +185,6 @@ const LetsTalk = () => {
             </a>
           </div>
 
-          <p className="mt-5 flex items-center gap-2 text-xs text-ink/70">
-            <span className="relative flex size-2 shrink-0">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-ink opacity-40" />
-              <span className="relative inline-flex size-2 rounded-full bg-ink" />
-            </span>
-            Based in Dhaka, Bangladesh · Available worldwide
-          </p>
         </div>
 
         <div className="rounded-[2rem] border border-white/20 bg-[#fffefa] p-5 text-ink shadow-[0_35px_90px_-40px_rgba(17,13,7,0.7)] sm:p-8 lg:p-10">

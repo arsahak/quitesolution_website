@@ -6,6 +6,8 @@ import {
   listInsightCategoriesAction,
   listInsightsAction,
 } from "@/app/actions/insights";
+import InsightCard from "@/component/insights/InsightCard";
+import { formatArticleDate, sampleInsights } from "@/lib/sampleInsights";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -134,6 +136,34 @@ const InsightsList = () => {
       </div>
 
       <div className="mx-auto w-full max-w-7xl px-5 pb-16 pt-8 sm:px-8 sm:pb-20 sm:pt-10 lg:px-10">
+        {/* In-house guides, shown above the filtered list */}
+        {page === 1 && !activeCategory && (
+          <section aria-labelledby="featured-guides" className="mb-14">
+            <h2
+              id="featured-guides"
+              className="text-[28px] font-medium tracking-[-0.025em] text-ink sm:text-[32px]"
+            >
+              Featured guides
+            </h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {sampleInsights.map((article) => (
+                <InsightCard
+                  key={article.slug}
+                  insight={{
+                    key: article.slug,
+                    href: `/insights/${article.slug}`,
+                    title: article.title,
+                    description: article.description,
+                    category: article.category,
+                    date: formatArticleDate(article.date),
+                    image: article.image,
+                  }}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Category filters */}
         <div className="relative border-y border-black/10 py-5 dark:border-white/10">
           <div

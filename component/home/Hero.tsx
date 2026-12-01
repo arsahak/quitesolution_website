@@ -1,289 +1,138 @@
-"use client";
-
-import companyIcon from "@/public/assets/company-logo/company-icon.png";
-import Image from "next/image";
+import RollText from "@/component/ui/RollText";
+import { serviceGroups } from "@/lib/navigation";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { LuBrainCircuit, LuCodeXml, LuPackageSearch } from "react-icons/lu";
+import HeroSpotlight from "./HeroSpotlight";
 
-const capabilities = ["Design", "Build", "Scale"];
-const headlineFirstLine = "We build";
-const headlineSecondLine = "what's next.";
-const headlineHighlight = "what's next";
-const headlineLength = headlineFirstLine.length + headlineSecondLine.length;
+// Icons that pop into the headline, one per pillar: build, AI, source.
+const headlineIcons = [
+  {
+    icon: LuCodeXml,
+    className: "bg-white text-ink",
+  },
+  {
+    icon: LuBrainCircuit,
+    className:
+      "bg-[linear-gradient(150deg,#fbb836_0%,#f7801f_55%,#f5671c_100%)] text-ink",
+  },
+  {
+    icon: LuPackageSearch,
+    className: "bg-[#2a2017] text-brand-soft",
+  },
+];
 
-const services = ["SaaS platforms", "AI & RAG", "Web & mobile apps"];
-
-const getLocalTime = () => {
-  const now = new Date();
-
-  return {
-    label: new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Asia/Dhaka",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: false,
-    }).format(now),
-    dateTime: now.toISOString(),
-  };
-};
+const services = serviceGroups.flatMap((group) => group.items);
 
 const Hero = () => {
-  const [typedCharacters, setTypedCharacters] = useState(0);
-  const [localTime, setLocalTime] = useState({
-    label: "--:--:--",
-    dateTime: "",
-  });
-
-  useEffect(() => {
-    const updateTime = () => setLocalTime(getLocalTime());
-
-    updateTime();
-    const timer = window.setInterval(updateTime, 1000);
-
-    return () => window.clearInterval(timer);
-  }, []);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const reducedMotionTimer = window.setTimeout(
-        () => setTypedCharacters(headlineLength),
-        0,
-      );
-
-      return () => window.clearTimeout(reducedMotionTimer);
-    }
-
-    let typingTimer: number | undefined;
-    const startTimer = window.setTimeout(() => {
-      typingTimer = window.setInterval(() => {
-        setTypedCharacters((current) => {
-          if (current >= headlineLength) {
-            if (typingTimer) window.clearInterval(typingTimer);
-            return headlineLength;
-          }
-
-          return current + 1;
-        });
-      }, 70);
-    }, 350);
-
-    return () => {
-      window.clearTimeout(startTimer);
-      if (typingTimer) window.clearInterval(typingTimer);
-    };
-  }, []);
-
-  const [hours, minutes, seconds] = localTime.label.split(":");
-  const typedFirstLine = headlineFirstLine.slice(0, typedCharacters);
-  const typedSecondLine = headlineSecondLine.slice(
-    0,
-    Math.max(0, typedCharacters - headlineFirstLine.length),
-  );
-  const typedHighlight = typedSecondLine.slice(0, headlineHighlight.length);
-  const typedRest = typedSecondLine.slice(headlineHighlight.length);
-  const isTypingFirstLine =
-    typedCharacters <= headlineFirstLine.length &&
-    typedCharacters < headlineLength;
-  const isTypingSecondLine =
-    typedCharacters > headlineFirstLine.length &&
-    typedCharacters < headlineLength;
-
   return (
-    <section className="relative isolate overflow-hidden border-b border-black/8 bg-[#f7f5ef] transition-colors dark:border-white/10 dark:bg-ink">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 opacity-45 [background-image:radial-gradient(#aaa79d_0.7px,transparent_0.7px)] [background-size:22px_22px] [mask-image:linear-gradient(to_right,black,transparent_58%)] dark:[background-image:radial-gradient(#45392b_0.7px,transparent_0.7px)]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute -left-32 bottom-0 -z-10 size-96 rounded-full bg-brand-amber/20 blur-3xl"
-      />
+    <section className="relative isolate overflow-hidden bg-[#0a0705]">
+      {/* Background: dot grid, glow at the top, a glowing hill rising into the page colour. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute inset-0 [background-image:radial-gradient(rgba(255,255,255,0.09)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_65%_55%_at_50%_30%,#000_25%,transparent_100%)]" />
+        <div className="absolute left-1/2 top-0 h-56 w-[min(44rem,90vw)] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(closest-side,#fff4e6_0%,#ffb066_35%,#f7801f_60%,transparent_100%)] opacity-75 blur-2xl" />
+        <div className="absolute left-1/2 top-[calc(100%-20rem)] h-[60rem] w-[max(115vw,64rem)] -translate-x-1/2 rounded-[50%] bg-[#f5671c] opacity-80 blur-[70px]" />
+        <div className="absolute left-1/2 top-[calc(100%-18rem)] h-[60rem] w-[max(110vw,60rem)] -translate-x-1/2 rounded-[50%] bg-[#ffb066] blur-[40px]" />
+        <div className="absolute left-1/2 top-[calc(100%-16rem)] h-[60rem] w-[max(108vw,58rem)] -translate-x-1/2 rounded-[50%] bg-home-paper blur-xl" />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-home-paper" />
+      </div>
+      <HeroSpotlight />
 
-      <div className="mx-auto grid min-h-[calc(100svh-5rem)] w-full max-w-7xl items-center gap-14 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16 lg:px-10 lg:py-16">
-        <div className="hero-reveal order-2 min-w-0 lg:order-1">
-          <div className="mb-7 flex flex-wrap items-center gap-x-4 gap-y-3">
-            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#5d5b54] dark:text-white/65">
-              <span className="size-2 rounded-full bg-brand shadow-[0_0_0_5px_rgba(247,128,31,0.14)]" />
-              QuiteSolution
-            </p>
-            <span className="hidden h-px w-10 bg-black/15 dark:bg-white/15 sm:block" />
-            <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#8a877e] dark:text-white/40">
-              Software &amp; AI studio
-            </p>
-          </div>
-
-          <h1
-            aria-label={`${headlineFirstLine} ${headlineSecondLine}`}
-            className="relative w-full min-w-0 max-w-3xl text-[clamp(2.9rem,12vw,5.6rem)] font-semibold leading-[0.95] tracking-[-0.07em] text-ink dark:text-[#f5f3ed] lg:text-[clamp(4rem,5.6vw,5.6rem)]"
-          >
-            <span aria-hidden="true" className="invisible block">
-              <span className="block">{headlineFirstLine}</span>
-              <span className="block whitespace-nowrap pb-[0.06em]">
-                {headlineSecondLine}
+      <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-32 px-5 pb-16 pt-32 sm:gap-44 sm:px-8 sm:pt-40 md:pt-44 lg:px-10">
+        <div className="mx-auto flex max-w-5xl flex-col items-center gap-9 text-center sm:gap-12">
+          <div className="flex flex-col items-center gap-6 md:gap-8">
+            <p className="hero-reveal inline-flex items-center gap-2.5 rounded-full border border-transparent px-4 py-1.5 text-xs font-medium tracking-wide text-white/80 [background:linear-gradient(#140e09,#140e09)_padding-box,linear-gradient(90deg,rgba(255,255,255,0.08),rgba(247,128,31,0.65),rgba(255,255,255,0.08))_border-box]">
+              <span className="relative flex size-2">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#72c92c] opacity-60" />
+                <span className="relative inline-flex size-2 rounded-full bg-[#72c92c]" />
               </span>
-            </span>
-            <span aria-hidden="true" className="absolute inset-0 block">
+              Booking new projects
+            </p>
+
+            <h1
+              className="hero-reveal text-balance text-[30px] font-medium leading-[1.2] tracking-[-0.03em] text-white sm:text-[42px] md:text-5xl lg:text-[58px] lg:leading-[1.14] xl:text-[64px]"
+              style={{ animationDelay: "100ms" }}
+            >
+              <span className="inline-flex flex-wrap items-center justify-center">
+                We Build, Grow
+                <span aria-hidden="true" className="inline-flex px-2 sm:px-3.5">
+                  <span className="inline-flex items-center -space-x-3">
+                    {headlineIcons.map(({ icon: Icon, className }, index) => (
+                      <span
+                        key={index}
+                        className={`hero-icon-pop grid aspect-square h-8 place-items-center rounded-full border-2 border-[#0a0705] shadow-[0_0_24px_-4px_rgba(247,128,31,0.6)] transition-transform duration-300 hover:-translate-y-1 sm:h-11 sm:border-4 md:h-[52px] ${className}`}
+                        style={{ animationDelay: `${500 + index * 400}ms` }}
+                      >
+                        <Icon className="size-1/2" />
+                      </span>
+                    ))}
+                  </span>
+                </span>
+                &amp; Source
+              </span>{" "}
               <span className="block">
-                {typedFirstLine}
-                {isTypingFirstLine && <span className="typing-cursor" />}
+                <span className="text-shimmer">What&apos;s Next</span> for Your
+                Business
               </span>
-              <span className="block whitespace-nowrap pb-[0.06em]">
-                <span className="text-brand-gradient">{typedHighlight}</span>
-                {typedRest}
-                {isTypingSecondLine && <span className="typing-cursor" />}
-              </span>
-            </span>
-          </h1>
+            </h1>
 
-          <p className="mt-8 max-w-xl text-base leading-7 text-[#66635b] dark:text-white/55 sm:text-lg sm:leading-8">
-            QuiteSolution designs, builds, and scales SaaS platforms,
-            AI-powered products, and web and mobile apps — turning ambitious
-            ideas into reliable software that moves businesses forward.
-          </p>
-
-          <ul aria-label="What we build" className="mt-6 flex flex-wrap gap-2">
-            {services.map((service) => (
-              <li
-                key={service}
-                className="rounded-full border border-black/10 bg-white/60 px-3.5 py-1.5 text-xs font-semibold text-[#44423c] dark:border-white/10 dark:bg-white/[0.05] dark:text-white/70"
-              >
-                {service}
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Link
-              href="/#contact"
-              className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-brand px-6 text-sm font-semibold text-ink shadow-[0_12px_32px_-12px_rgba(247,128,31,0.65)] transition-all hover:-translate-y-0.5 hover:bg-brand-amber focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+            <p
+              className="hero-reveal max-w-[46rem] text-pretty text-base leading-[1.7] text-white/65 md:text-lg"
+              style={{ animationDelay: "200ms" }}
             >
-              Start a project
-              <span
-                aria-hidden="true"
-                className="transition-transform group-hover:translate-x-1"
-              >
-                →
-              </span>
-            </Link>
-            <Link
-              href="/#work"
-              className="inline-flex min-h-12 items-center justify-center rounded-full border border-black/12 bg-white/60 px-6 text-sm font-semibold text-[#302f2b] transition-colors hover:border-black/25 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:border-white/15 dark:bg-white/5 dark:text-white/80 dark:hover:border-white/30 dark:hover:bg-white/10 dark:hover:text-white"
-            >
-              See our work ↗
-            </Link>
+              QuiteSolution is one team for{" "}
+              <span className="text-white">product design, web and mobile apps, AI and custom software</span>{" "}
+              — plus the <span className="text-white">SEO, digital marketing and product sourcing</span>{" "}
+              that turn them into a growing business. From first idea to launch and beyond.
+            </p>
           </div>
 
-          <div className="mt-12 flex max-w-lg items-center justify-between gap-6 border-t border-black/10 pt-5 dark:border-white/10">
-            <div>
-              <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9a978e] dark:text-white/35">
-                Dhaka HQ · GMT+6
-              </p>
-              <time
-                dateTime={localTime.dateTime || undefined}
-                aria-label={`Local time ${localTime.label}`}
-                className="font-mono text-lg font-medium tabular-nums tracking-[-0.04em] text-[#26251f] dark:text-white/85"
-              >
-                <span>{hours}</span>
-                <span aria-hidden="true" className="animate-pulse text-brand">
-                  :
-                </span>
-                <span>{minutes}</span>
-                <span aria-hidden="true" className="animate-pulse text-brand">
-                  :
-                </span>
-                <span>{seconds}</span>
-              </time>
-            </div>
-
-            <div className="text-right">
-              <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9a978e] dark:text-white/35">
-                Currently
-              </p>
-              <p className="flex items-center justify-end gap-2 text-sm font-medium text-[#3b3933] dark:text-white/65">
-                <span className="relative flex size-2">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#72c92c] opacity-60" />
-                  <span className="relative inline-flex size-2 rounded-full bg-[#72c92c]" />
-                </span>
-                Booking new projects
-              </p>
-            </div>
+          <div
+            className="hero-reveal flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:gap-4"
+            style={{ animationDelay: "300ms" }}
+          >
+            <Link
+              href="/contact"
+              className="roll-trigger inline-flex h-13 w-full items-center justify-center rounded-full bg-white px-9 text-sm font-bold uppercase tracking-[3px] text-ink shadow-[0_0_48px_-10px_rgba(251,184,54,0.75)] transition-[background-color,box-shadow] duration-300 hover:bg-brand-amber hover:shadow-[0_0_64px_-6px_rgba(251,184,54,0.9)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0705] sm:h-16 sm:w-auto sm:text-base"
+            >
+              <RollText text="Start a project" />
+            </Link>
+            <Link
+              href="/#expertise"
+              className="roll-trigger inline-flex h-13 w-full items-center justify-center rounded-full border-2 border-white/25 bg-white/10 px-9 text-sm font-bold uppercase tracking-[3px] text-white backdrop-blur-md transition-colors hover:border-brand-amber/70 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0705] sm:h-16 sm:w-auto sm:text-base"
+            >
+              <RollText text="Our services" />
+            </Link>
           </div>
         </div>
 
-        <div className="hero-reveal hero-reveal-delay order-1 mx-auto w-full min-w-0 max-w-[21rem] sm:max-w-[30rem] lg:order-2 lg:max-w-none lg:justify-self-end">
-          <div className="relative ml-auto aspect-square w-full max-w-[34rem]">
-            <div
-              aria-hidden="true"
-              className="absolute inset-[14%] rounded-full bg-brand/25 blur-[80px] dark:bg-brand/20"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-[4%] rounded-full border border-brand/15 dark:border-brand-soft/15"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-[16%] rounded-full border border-dashed border-brand/25 dark:border-brand-soft/20"
-            />
+        <div
+          className="hero-reveal flex w-full flex-col items-center gap-7"
+          style={{ animationDelay: "450ms" }}
+        >
+          <p className="flex items-center gap-4 px-5 text-center text-[15px] font-medium text-[#5d5b54]">
+            <span aria-hidden="true" className="hidden h-px w-12 bg-gradient-to-r from-transparent to-brand sm:block" />
+            Build, grow and source — everything your business needs, under one roof.
+            <span aria-hidden="true" className="hidden h-px w-12 bg-gradient-to-l from-transparent to-brand sm:block" />
+          </p>
 
-            <div className="absolute inset-[25%] grid place-items-center">
-              <Image
-                src={companyIcon}
-                alt="QuiteSolution Q mark"
-                priority
-                sizes="(max-width: 1024px) 50vw, 18rem"
-                className="hero-float h-auto w-full drop-shadow-[0_30px_40px_rgba(226,98,15,0.35)]"
-              />
-            </div>
-
-            <div className="hero-float absolute -left-2 top-0 rounded-2xl sm:left-0 sm:top-[8%] border border-black/10 bg-[#fffefa]/95 p-3 shadow-[0_16px_42px_rgba(17,13,7,0.14)] backdrop-blur-md dark:border-white/10 dark:bg-[#1b150d]/95 dark:shadow-[0_16px_42px_rgba(0,0,0,0.3)] sm:p-4">
-              <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.2em] text-[#8f8c84] dark:text-white/40">
-                What we do
-              </p>
-              <div className="flex gap-1.5">
-                {capabilities.map((capability, index) => (
-                  <span
-                    key={capability}
-                    className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${
-                      index === 1
-                        ? "bg-brand text-ink"
-                        : "bg-[#efede6] text-[#44423c] dark:bg-white/8 dark:text-white/65"
-                    }`}
+          <div className="hero-marquee w-full max-w-[1100px] overflow-hidden">
+            <ul className="hero-marquee-track">
+              {[0, 1].map((copy) =>
+                services.map((service) => (
+                  <li
+                    key={`${copy}-${service.title}`}
+                    aria-hidden={copy === 1 ? true : undefined}
+                    className="flex shrink-0 items-center gap-3 pl-6 text-lg font-semibold tracking-tight text-[#3f3c35] sm:pl-9 sm:text-xl"
                   >
-                    {capability}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="hero-float hero-float-delay absolute right-0 top-[36%] hidden w-36 rounded-2xl border border-white/15 bg-ink/90 p-4 text-white shadow-[0_16px_42px_rgba(17,13,7,0.24)] backdrop-blur-md sm:block">
-              <div className="mb-3 flex h-8 items-end gap-1" aria-hidden="true">
-                {[38, 58, 46, 76, 64, 92].map((height, index) => (
-                  <span
-                    key={index}
-                    className={`flex-1 rounded-sm ${index === 5 ? "bg-brand-amber" : "bg-brand"}`}
-                    style={{ height: `${height}%` }}
-                  />
-                ))}
-              </div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/55">
-                Built to scale
-              </p>
-            </div>
-
-            <div className="absolute bottom-[6%] left-[4%] hidden items-center sm:flex gap-4 rounded-[1.35rem] border border-white/15 bg-ink/90 px-4 py-3.5 text-white shadow-[0_16px_36px_rgba(17,13,7,0.2)] backdrop-blur-xl transition-transform duration-300 hover:-translate-y-1 sm:px-5 sm:py-4">
-              <div>
-                <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-white/50">
-                  End to end
-                </p>
-                <p className="mt-1 text-base font-semibold tracking-[-0.03em] text-white sm:text-lg">
-                  Idea <span className="text-brand-soft">→</span> Product
-                </p>
-              </div>
-              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand text-sm text-ink">
-                <span aria-hidden="true">↗</span>
-              </span>
-            </div>
+                    <service.icon aria-hidden="true" className="size-6 text-brand-ink" />
+                    {service.title}
+                    <span aria-hidden="true" className="ml-3 text-sm text-brand/60 sm:ml-6">
+                      ✦
+                    </span>
+                  </li>
+                )),
+              )}
+            </ul>
           </div>
         </div>
       </div>

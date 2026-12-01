@@ -1,5 +1,7 @@
 "use client";
 
+import Reveal from "@/component/ui/Reveal";
+import SectionHeader from "@/component/ui/SectionHeader";
 import { useEffect, useRef } from "react";
 import type { IconType } from "react-icons";
 import { FaLinkedinIn } from "react-icons/fa6";
@@ -147,7 +149,7 @@ const platformDetails: Record<Platform, { icon: IconType; color: string }> = {
   Fiverr: { icon: SiFiverr, color: "text-[#1dbf73]" },
   Upwork: { icon: SiUpwork, color: "text-[#14a800]" },
   LinkedIn: { icon: FaLinkedinIn, color: "text-[#0a66c2]" },
-  Office: { icon: LuBuilding2, color: "text-brand-ink dark:text-brand-soft" },
+  Office: { icon: LuBuilding2, color: "text-brand-ink" },
 };
 
 const TestimonialCard = ({
@@ -158,65 +160,60 @@ const TestimonialCard = ({
   linkEnabled?: boolean;
 }) => {
   const PlatformIcon = platformDetails[testimonial.platform].icon;
+  const dark = testimonial.featured;
 
   return (
     <article
-      className={`flex h-[27rem] w-[min(84vw,25rem)] shrink-0 flex-col rounded-[1.75rem] border p-6 shadow-[0_18px_50px_-38px_rgba(17,13,7,0.45)] sm:w-[27rem] sm:p-7 ${
-        testimonial.featured
-          ? "border-brand/60 bg-ink text-white shadow-[0_30px_70px_-40px_rgba(247,128,31,0.9)] dark:border-brand/50 dark:bg-[#0b0804]"
-          : "border-black/10 bg-[#fffefa] text-ink dark:border-white/10 dark:bg-[#1d160e] dark:text-[#f5f3ed]"
+      className={`flex h-[26rem] w-[min(84vw,25rem)] shrink-0 flex-col rounded-[28px] border p-7 sm:w-[28rem] sm:p-8 ${
+        dark
+          ? "border-brand/40 bg-[#0a0705] text-white shadow-[0_30px_70px_-40px_rgba(247,128,31,0.9)]"
+          : "border-black/[0.08] bg-white text-ink"
       }`}
     >
       <div className="flex items-start justify-between gap-4">
-        <LuQuote
-          aria-hidden="true"
-          className={`size-11 ${testimonial.featured ? "text-brand/70" : "text-[#eadfd2] dark:text-white/15"}`}
-          strokeWidth={3}
-        />
         <span
-          className={`inline-flex items-center gap-2 rounded-full px-3 py-2 text-[11px] font-semibold ${
-            testimonial.featured
-              ? "bg-white/12 text-white"
-              : "border border-black/8 bg-black/[0.025] text-[#5f5c54] dark:border-white/10 dark:bg-white/[0.04] dark:text-white/70"
+          className={`grid size-12 place-items-center rounded-2xl ${
+            dark
+              ? "bg-[linear-gradient(150deg,#fbb836_0%,#f7801f_55%,#f5671c_100%)] text-ink"
+              : "bg-home-tint text-brand-ink"
+          }`}
+        >
+          <LuQuote aria-hidden="true" className="size-5" strokeWidth={2.5} />
+        </span>
+        <span
+          className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold ${
+            dark ? "border-white/15 text-white/80" : "border-black/[0.08] text-[#5d5b54]"
           }`}
         >
           <PlatformIcon
             aria-hidden="true"
-            className={`size-3.5 ${testimonial.featured ? "text-brand-amber" : platformDetails[testimonial.platform].color}`}
+            className={`size-3.5 ${dark ? "text-brand-amber" : platformDetails[testimonial.platform].color}`}
           />
           {testimonial.platform}
         </span>
       </div>
 
-      <blockquote className="mt-8">
+      <blockquote className="mt-7">
         <p
-          className={`text-[1.05rem] leading-8 tracking-[-0.018em] sm:text-lg ${
-            testimonial.featured
-              ? "text-white/90"
-              : "text-[#33322e] dark:text-white/80"
-          }`}
+          className={`text-lg leading-[1.65] tracking-[-0.01em] ${dark ? "text-white/90" : "text-[#2b2a26]"}`}
         >
           “{testimonial.comment}”
         </p>
       </blockquote>
 
       <footer
-        className={`mt-auto flex items-center justify-between gap-4 border-t pt-5 ${testimonial.featured ? "border-white/18" : "border-black/8 dark:border-white/10"}`}
+        className={`mt-auto flex items-center justify-between gap-4 border-t pt-5 ${dark ? "border-white/10" : "border-black/[0.08]"}`}
       >
         <div className="flex min-w-0 items-center gap-4">
           <div
             aria-label={`Avatar placeholder for ${testimonial.name}`}
-            className={`grid size-12 shrink-0 place-items-center rounded-full bg-gradient-to-br ${testimonial.avatarTone} text-sm font-bold text-white ring-4 ${testimonial.featured ? "ring-white/12" : "ring-black/[0.04] dark:ring-white/[0.06]"}`}
+            className={`grid size-12 shrink-0 place-items-center rounded-full bg-gradient-to-br ${testimonial.avatarTone} text-sm font-bold text-white`}
           >
             {testimonial.initials}
           </div>
           <div className="min-w-0">
-            <cite className="block truncate text-sm font-semibold not-italic">
-              {testimonial.name}
-            </cite>
-            <p
-              className={`mt-1 truncate text-xs ${testimonial.featured ? "text-white/60" : "text-[#77746b] dark:text-white/45"}`}
-            >
+            <cite className="block truncate text-[17px] font-medium not-italic">{testimonial.name}</cite>
+            <p className={`mt-0.5 truncate text-sm ${dark ? "text-white/55" : "text-[#77746b]"}`}>
               {testimonial.title}
             </p>
           </div>
@@ -229,24 +226,22 @@ const TestimonialCard = ({
               rel="noreferrer"
               aria-label={`View ${testimonial.name}'s testimonial source on ${testimonial.platform}`}
               title={`View on ${testimonial.platform}`}
-              className={`grid size-11 shrink-0 place-items-center rounded-full border transition duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 ${
-                testimonial.featured
-                  ? "border-white/25 bg-white/10 text-white hover:bg-white hover:text-brand-ink focus-visible:outline-white"
-                  : "border-black/10 bg-black/[0.025] text-ink hover:border-brand hover:bg-brand hover:text-ink focus-visible:outline-brand dark:border-white/12 dark:bg-white/[0.04] dark:text-white"
+              className={`grid size-11 shrink-0 place-items-center rounded-full border-2 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
+                dark
+                  ? "border-white/20 text-white hover:border-brand hover:bg-brand hover:text-ink"
+                  : "border-brand/15 text-brand-ink hover:border-brand hover:bg-brand hover:text-ink"
               }`}
             >
-              <LuArrowUpRight aria-hidden="true" className="size-5" />
+              <LuArrowUpRight aria-hidden="true" className="size-[18px]" />
             </a>
           ) : (
             <span
               aria-hidden="true"
-              className={`grid size-11 shrink-0 place-items-center rounded-full border ${
-                testimonial.featured
-                  ? "border-white/25 bg-white/10 text-white"
-                  : "border-black/10 bg-black/[0.025] text-ink dark:border-white/12 dark:bg-white/[0.04] dark:text-white"
+              className={`grid size-11 shrink-0 place-items-center rounded-full border-2 ${
+                dark ? "border-white/20 text-white" : "border-brand/15 text-brand-ink"
               }`}
             >
-              <LuArrowUpRight className="size-5" />
+              <LuArrowUpRight className="size-[18px]" />
             </span>
           ))}
       </footer>
@@ -340,42 +335,35 @@ const Testimonials = () => {
     <section
       id="testimonials"
       aria-labelledby="testimonials-heading"
-      className="overflow-hidden border-b border-black/8 bg-home-tint py-20 transition-colors dark:border-white/10 sm:py-24 lg:py-28"
+      className="overflow-hidden bg-home-paper py-16 sm:py-24 lg:py-28"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="mb-8 flex items-center gap-4">
-          <p className="shrink-0 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-brand-ink dark:text-brand-amber">
-            05 / Words from clients
-          </p>
-          <span
-            aria-hidden="true"
-            className="h-px flex-1 bg-black/10 dark:bg-white/10"
-          />
-        </div>
-
-        <div className="grid items-end gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-          <h2
+        <Reveal>
+          <SectionHeader
             id="testimonials-heading"
-            className="text-[clamp(2.8rem,6.5vw,5.5rem)] font-semibold leading-none tracking-[-0.065em] text-ink dark:text-[#f5f3ed]"
-          >
-            Kind words
-            <span className="text-brand-ink dark:text-brand-soft">.</span>
-          </h2>
-          <div className="max-w-xl">
-            <p className="text-base leading-7 text-[#66635b] dark:text-white/65">
-              What clients, collaborators, and teammates say about working with
-              our founder and team — shown with the original source and context.
-            </p>
-            <span className="mt-4 inline-flex rounded-full border border-brand/20 bg-brand/5 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.15em] text-brand-ink dark:border-brand-soft/25 dark:bg-brand-soft/10 dark:text-brand-amber">
-              Demo testimonial content
-            </span>
-          </div>
-        </div>
+            eyebrow="Testimonials"
+            title={
+              <>
+                Kind words from the people —{" "}
+                <span className="text-[#9a978e]">we&apos;ve built with.</span>
+              </>
+            }
+            description={
+              <>
+                What clients, collaborators and teammates say about working with
+                our founder and team, shown with the original source.
+                <span className="mt-4 flex w-fit rounded-full border border-brand/25 bg-brand/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink">
+                  Demo testimonial content
+                </span>
+              </>
+            }
+          />
+        </Reveal>
       </div>
 
       <div
         ref={marqueeRef}
-        className="relative left-1/2 mt-12 w-screen -translate-x-1/2 space-y-4 lg:mt-16"
+        className="relative left-1/2 mt-12 w-screen -translate-x-1/2 space-y-4 sm:mt-16"
       >
         <TestimonialRow items={firstRow} />
         <TestimonialRow items={secondRow} reverse />

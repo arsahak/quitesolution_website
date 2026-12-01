@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import About from "@/component/home/About";
+import Achievements from "@/component/home/Achievements";
 import Expertise from "@/component/home/Expertise";
 import Hero from "@/component/home/Hero";
 import Insights from "@/component/home/Insights";
-import LetsTalk from "@/component/home/ Letstalk";
-import Process from "@/component/home/Process";
-import Testimonials from "@/component/home/Testimonials";
-import Work from "@/component/home/Work";
 
 export const metadata: Metadata = {
   alternates: {
@@ -20,11 +17,8 @@ const page = () => {
       <Hero />
       <About />
       <Expertise />
-      <Work />
-      <Process />
-      <Testimonials />
+      <Achievements />
       <Insights />
-      <LetsTalk />
     </div>
   );
 };

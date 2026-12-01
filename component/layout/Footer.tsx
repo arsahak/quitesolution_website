@@ -1,187 +1,202 @@
+import { serviceGroups } from "@/lib/navigation";
 import { siteConfig } from "@/lib/site";
 import logoLight from "@/public/assets/company-logo/quitesolition-logo-white.svg";
 import Image from "next/image";
 import Link from "next/link";
+import type { IconType } from "react-icons";
+import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa6";
 import {
-  FaFacebookF,
-  FaInstagram,
-  FaLinkedinIn,
-  FaXTwitter,
-} from "react-icons/fa6";
-import { LuMail } from "react-icons/lu";
+  LuArrowUp,
+  LuArrowUpRight,
+  LuMapPin,
+} from "react-icons/lu";
 
-const exploreLinks = [
+// Products has no page yet, so it shows as plain text until it gets an href.
+const companyLinks: { label: string; href?: string }[] = [
   { label: "About", href: "/#about" },
-  { label: "Services", href: "/#expertise" },
-  { label: "Selected work", href: "/#work" },
-  { label: "Process", href: "/#process" },
-  { label: "Testimonials", href: "/#testimonials" },
+  { label: "Products" },
   { label: "Insights", href: "/#insights" },
+  { label: "Contact", href: "/contact" },
 ];
 
-const socialLinks = [
-  {
-    label: "LinkedIn",
-    href: siteConfig.socials.linkedin,
-    icon: FaLinkedinIn,
-  },
-  {
-    label: "Facebook",
-    href: siteConfig.socials.facebook,
-    icon: FaFacebookF,
-  },
-  {
-    label: "Instagram",
-    href: siteConfig.socials.instagram,
-    icon: FaInstagram,
-  },
-  {
-    label: "X",
-    href: siteConfig.socials.x,
-    icon: FaXTwitter,
-  },
+const services = serviceGroups
+  .flatMap((group) => group.items)
+  .filter((service) => service.featured);
+
+const socialLinks: { label: string; href: string; icon: IconType }[] = [
+  { label: "Facebook", href: siteConfig.socials.facebook, icon: FaFacebookF },
+  { label: "Instagram", href: siteConfig.socials.instagram, icon: FaInstagram },
+  { label: "LinkedIn", href: siteConfig.socials.linkedin, icon: FaLinkedinIn },
 ];
 
-const emailHref = `mailto:${siteConfig.email}?subject=Project%20inquiry`;
+const { address } = siteConfig;
+// The country stays in the map search for accuracy; it is not shown on the card.
+const fullAddress = `${address.street}, ${address.area}, ${address.locality}, ${address.city} ${address.postalCode}, ${address.country}`;
+const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`;
+
+const focusRing =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber";
+
+const columnHeading =
+  "mb-6 text-xs font-semibold uppercase tracking-[0.18em] text-brand-amber";
+
+const footerLink = `group relative inline-flex items-center rounded-sm text-[15px] font-medium text-white/85 transition-colors hover:text-brand-amber ${focusRing}`;
 
 const Footer = () => {
   return (
-    <footer
-      id="site-footer"
-      className="relative overflow-hidden bg-ink text-white"
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-20 [background-image:radial-gradient(rgba(255,255,255,0.18)_0.7px,transparent_0.7px)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent_72%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-32 -top-44 size-[34rem] rounded-full border-[6rem] border-brand/10"
-      />
-
-      <div className="relative mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
-        <div className="flex flex-col items-center gap-6 border-b border-white/12 pb-10 text-center sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:text-left">
-          <Link
-            href="/"
-            aria-label={`${siteConfig.name} — home`}
-            className="group inline-flex items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber"
-          >
-            <Image
-              src={logoLight}
-              alt={siteConfig.name}
-              className="h-12 w-auto transition-transform duration-300 group-hover:scale-[1.02] sm:h-14"
-            />
-          </Link>
-
-          <div className="flex w-fit items-center gap-3 rounded-full border border-white/10 bg-white/[0.035] px-4 py-2.5">
-            <span className="relative flex size-2 shrink-0">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand-amber opacity-40" />
-              <span className="relative inline-flex size-2 rounded-full bg-brand-amber" />
-            </span>
-            <p className="text-xs text-white/50">Follow QuiteSolution everywhere</p>
-          </div>
+    <footer id="site-footer" className="relative isolate overflow-hidden bg-[#0a0705] text-white">
+        {/* Background: warm glow at the top, fading dot grid. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute left-1/2 top-0 h-72 w-[min(56rem,100%)] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(247,128,31,0.55),rgba(247,128,31,0.12)_60%,transparent)] blur-2xl" />
+          <div className="absolute inset-0 [background-image:radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:linear-gradient(to_bottom,#000,transparent_55%)]" />
         </div>
 
-        <div className="grid gap-8 py-14 text-center sm:grid-cols-2 sm:text-left lg:grid-cols-[1.15fr_0.55fr_0.9fr] lg:gap-10">
-          <div className="mx-auto max-w-sm space-y-3 sm:mx-0">
-            <p className="text-base leading-7 text-white/75">
-              We turn ambitious ideas into reliable software — SaaS
-              platforms, AI-powered products, and apps built to last.
-            </p>
-            <p className="text-sm leading-6 text-white/45">
-              QuiteSolution brings product strategy, design, full-stack
-              engineering, and AI together under one roof — from the first
-              concept to launch and beyond.
-            </p>
-          </div>
+        <div className="mx-auto w-full max-w-7xl px-6 pt-16 sm:px-10 sm:pt-20 lg:pt-24">
+          {/* Columns */}
+          <div className="grid gap-12 pb-16 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.95fr_0.7fr_1.3fr] lg:gap-10">
+            <div>
+              <Link
+                href="/"
+                aria-label={`${siteConfig.name} — home`}
+                className={`inline-flex rounded-sm ${focusRing}`}
+              >
+                <Image src={logoLight} alt={siteConfig.name} className="h-11 w-auto" />
+              </Link>
+              <p className="mt-6 max-w-sm text-[15px] leading-7 text-white/75">
+                One team for product design, web and mobile apps, AI and custom
+                software — plus the SEO, digital marketing and product sourcing
+                that help them grow.
+              </p>
 
-          <div>
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-white/30">
-              Explore
-            </p>
-            <nav
-              aria-label="Footer navigation"
-              className="flex flex-col items-center gap-3 sm:items-start"
-            >
-              {exploreLinks.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className="group flex items-center gap-2 text-sm text-white/60 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber"
-                >
-                  <span className="h-px w-0 bg-brand-amber transition-[width] duration-300 group-hover:w-3" />
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-          </div>
-
-          <div>
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-white/30">
-              Connect
-            </p>
-            <div className="grid grid-cols-2 gap-2">
-              {socialLinks.map((item) => {
-                const Icon = item.icon;
-
-                return (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${item.label} — opens in a new tab`}
-                    className="group flex min-w-0 items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.035] px-3 py-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-soft/50 hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber"
-                  >
-                    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-white/[0.07] text-white/65 transition-colors duration-300 group-hover:bg-brand group-hover:text-ink">
-                      <Icon aria-hidden="true" className="size-4" />
-                    </span>
-                    <span className="truncate text-xs font-medium text-white/65 transition-colors group-hover:text-white">
-                      {item.label}
-                    </span>
-                  </a>
-                );
-              })}
+              <ul className="mt-7 flex gap-2.5">
+                {socialLinks.map(({ label, href, icon: Icon }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${siteConfig.name} on ${label} (opens in a new tab)`}
+                      className={`group/social grid size-11 place-items-center rounded-full border border-white/20 bg-white/[0.06] text-white transition-colors duration-300 hover:border-brand hover:bg-brand hover:text-ink ${focusRing}`}
+                    >
+                      <span aria-hidden="true" className="relative block size-4 overflow-hidden">
+                        <Icon className="absolute inset-0 size-full transition-transform duration-300 group-hover/social:-translate-y-5" />
+                        <Icon className="absolute inset-0 size-full translate-y-5 transition-transform duration-300 group-hover/social:translate-y-0" />
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <a
-              href={emailHref}
-              className="group mt-2 flex items-center gap-3 rounded-xl border border-brand-amber/20 bg-brand-amber/[0.06] px-3.5 py-3 transition-all duration-300 hover:border-brand-amber/50 hover:bg-brand-amber/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber"
+            <nav aria-label="Services">
+              <p className={columnHeading}>Services</p>
+              <ul className="grid gap-3">
+                {services.map((service) => (
+                  <li key={service.title}>
+                    <Link href={service.href} className={footerLink}>
+                      {service.title}
+                      <LuArrowUpRight
+                        aria-hidden="true"
+                        className="absolute left-full top-1/2 ml-1.5 size-3.5 -translate-x-1 -translate-y-1/2 text-brand-amber opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+                      />
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link
+                    href="/#expertise"
+                    className={`group inline-flex items-center gap-1.5 rounded-sm text-[15px] font-semibold text-brand-amber transition-colors hover:text-white ${focusRing}`}
+                  >
+                    All services
+                    <LuArrowUpRight
+                      aria-hidden="true"
+                      className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
+                  </Link>
+                </li>
+              </ul>
+            </nav>
+
+            <nav aria-label="Company">
+              <p className={columnHeading}>Company</p>
+              <ul className="grid gap-3">
+                {companyLinks.map((item) => (
+                  <li key={item.label}>
+                    {item.href ? (
+                      <Link href={item.href} className={footerLink}>
+                        {item.label}
+                        <LuArrowUpRight
+                          aria-hidden="true"
+                          className="absolute left-full top-1/2 ml-1.5 size-3.5 -translate-x-1 -translate-y-1/2 text-brand-amber opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+                        />
+                      </Link>
+                    ) : (
+                      <span className="text-[15px] font-medium text-white/85">{item.label}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div className="sm:col-span-2 lg:col-span-1">
+              <p className={columnHeading}>Bangladesh office</p>
+
+              <address className="not-italic">
+                <a
+                  href={mapsHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`group block rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition-colors duration-300 hover:border-brand/50 hover:bg-white/[0.06] ${focusRing}`}
+                >
+                  <span className="flex items-start gap-3">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[linear-gradient(150deg,#fbb836_0%,#f7801f_55%,#f5671c_100%)] text-ink">
+                      <LuMapPin aria-hidden="true" className="size-4" />
+                    </span>
+                    <span className="flex flex-col gap-0.5 text-[15px] leading-6">
+                      <span className="font-semibold text-white">{address.street}</span>
+                      <span className="text-white/75">{address.area}</span>
+                      <span className="text-white/75">
+                        {address.locality}, {address.city} {address.postalCode}
+                      </span>
+                    </span>
+                  </span>
+                  <span className="mt-4 flex items-center gap-1.5 border-t border-white/10 pt-4 text-xs font-semibold uppercase tracking-[0.14em] text-brand-amber">
+                    Open in Google Maps
+                    <LuArrowUpRight
+                      aria-hidden="true"
+                      className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
+                  </span>
+                </a>
+
+              </address>
+            </div>
+          </div>
+
+          {/* Bottom bar */}
+          <div className="flex flex-col items-center gap-5 border-t border-white/10 py-7 text-center text-sm font-medium text-white/65 sm:flex-row sm:justify-between sm:text-left">
+            <p>
+              © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+            </p>
+            <Link
+              href="#top"
+              className={`group inline-flex items-center gap-2.5 rounded-full font-medium text-white/85 transition-colors hover:text-brand-amber ${focusRing}`}
             >
-              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-brand-amber text-ink">
-                <LuMail aria-hidden="true" className="size-4" />
+              Back to top
+              <span className="grid size-9 place-items-center rounded-full border border-white/25 transition-colors duration-300 group-hover:border-brand group-hover:bg-brand group-hover:text-ink">
+                <LuArrowUp aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5" />
               </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-white/35">
-                  Email us
-                </span>
-                <span className="block truncate text-xs font-medium text-white/75 group-hover:text-white">
-                  {siteConfig.email}
-                </span>
-              </span>
-              <span
-                aria-hidden="true"
-                className="text-sm text-white/25 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-amber"
-              >
-                ↗
-              </span>
-            </a>
+            </Link>
           </div>
         </div>
 
-        <div className="flex flex-col items-center gap-6 border-t border-white/12 pt-7 text-center text-xs text-white/35 sm:flex-row sm:items-center sm:justify-between sm:text-left">
-          <p>
-            © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
-          </p>
-
-          <Link
-            href="#top"
-            className="w-fit font-medium uppercase tracking-[0.14em] text-white/50 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber"
-          >
-            Back to top ↑
-          </Link>
-        </div>
-      </div>
+        {/* Oversized wordmark, cut off by the bottom edge */}
+        <p
+          aria-hidden="true"
+          className="pointer-events-none -mb-[0.22em] select-none whitespace-nowrap text-center text-[clamp(3.5rem,13.5vw,14rem)] font-semibold leading-none tracking-[-0.06em] text-transparent bg-gradient-to-b from-white/[0.16] from-10% to-transparent to-85% bg-clip-text"
+        >
+          {siteConfig.name}
+        </p>
     </footer>
   );
 };
