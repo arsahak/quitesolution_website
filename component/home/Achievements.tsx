@@ -107,15 +107,15 @@ const StackRow = ({ items, reverse = false }: { items: typeof stack; reverse?: b
 const Achievements = () => {
   return (
     <section
-      id="achievements"
-      aria-labelledby="achievements-heading"
-      className="bg-background py-16 sm:py-24 lg:py-28"
+      id="why-us"
+      aria-labelledby="why-us-heading"
+      className="bg-home-paper py-16 sm:py-24 lg:py-28"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
         <Reveal>
           <SectionHeader
-            id="achievements-heading"
-            eyebrow="Achievements"
+            id="why-us-heading"
+            eyebrow="Why us"
             title={
               <>
                 Why teams choose QuiteSolution —{" "}

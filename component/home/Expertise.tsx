@@ -2,57 +2,7 @@ import Reveal from "@/component/ui/Reveal";
 import RollLink from "@/component/ui/RollLink";
 import SectionHeader from "@/component/ui/SectionHeader";
 import { serviceGroups, type ServiceGroup } from "@/lib/navigation";
-import type { IconType } from "react-icons";
-import { FaAws } from "react-icons/fa";
 import { LuArrowUpRight } from "react-icons/lu";
-import {
-  SiDjango,
-  SiDocker,
-  SiFastapi,
-  SiFigma,
-  SiFirebase,
-  SiFlutter,
-  SiGoogleads,
-  SiHuggingface,
-  SiKubernetes,
-  SiLangchain,
-  SiMeta,
-  SiMongodb,
-  SiNextdotjs,
-  SiNodedotjs,
-  SiPostgresql,
-  SiPython,
-  SiReact,
-  SiShopify,
-  SiTailwindcss,
-  SiTypescript,
-  SiWordpress,
-} from "react-icons/si";
-
-const techStack: { label: string; icon: IconType }[] = [
-  { label: "Next.js", icon: SiNextdotjs },
-  { label: "React", icon: SiReact },
-  { label: "TypeScript", icon: SiTypescript },
-  { label: "Tailwind CSS", icon: SiTailwindcss },
-  { label: "Node.js", icon: SiNodedotjs },
-  { label: "Python", icon: SiPython },
-  { label: "FastAPI", icon: SiFastapi },
-  { label: "Django", icon: SiDjango },
-  { label: "Flutter", icon: SiFlutter },
-  { label: "PostgreSQL", icon: SiPostgresql },
-  { label: "MongoDB", icon: SiMongodb },
-  { label: "Firebase", icon: SiFirebase },
-  { label: "LangChain", icon: SiLangchain },
-  { label: "Hugging Face", icon: SiHuggingface },
-  { label: "Docker", icon: SiDocker },
-  { label: "Kubernetes", icon: SiKubernetes },
-  { label: "AWS", icon: FaAws },
-  { label: "Figma", icon: SiFigma },
-  { label: "Shopify", icon: SiShopify },
-  { label: "WordPress", icon: SiWordpress },
-  { label: "Google Ads", icon: SiGoogleads },
-  { label: "Meta Ads", icon: SiMeta },
-];
 
 // Bento layout: the large Build group first, then the rest.
 const groupLayout: Record<string, string> = {
@@ -173,28 +123,6 @@ const Expertise = () => {
             </Reveal>
           ))}
         </div>
-
-        <Reveal className="mt-16 sm:mt-20">
-          <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-white/50">
-            Tools &amp; technologies we work with
-          </p>
-          <div className="hero-marquee mt-8 overflow-hidden">
-            <ul className="hero-marquee-track">
-              {[0, 1].map((copy) =>
-                techStack.map(({ label, icon: Icon }) => (
-                  <li
-                    key={`${copy}-${label}`}
-                    aria-hidden={copy === 1 ? true : undefined}
-                    className="mr-3 flex shrink-0 items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-5 py-3 text-[15px] font-medium text-white/80"
-                  >
-                    <Icon aria-hidden="true" className="size-5 text-brand-amber" />
-                    {label}
-                  </li>
-                )),
-              )}
-            </ul>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

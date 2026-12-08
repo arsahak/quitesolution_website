@@ -137,7 +137,7 @@ const Insights = () => {
     <section
       id="insights"
       aria-labelledby="insights-heading"
-      className="bg-home-paper py-16 sm:py-24 lg:py-28"
+      className="bg-background py-16 sm:py-24 lg:py-28"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
         <Reveal>

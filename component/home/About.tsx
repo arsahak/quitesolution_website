@@ -2,16 +2,9 @@ import Reveal from "@/component/ui/Reveal";
 import RollLink from "@/component/ui/RollLink";
 import SectionHeader from "@/component/ui/SectionHeader";
 import type { IconType } from "react-icons";
-import {
-  LuBrainCircuit,
-  LuHandshake,
-  LuLayers,
-  LuMessagesSquare,
-  LuRocket,
-  LuShieldCheck,
-} from "react-icons/lu";
+import { LuLayers, LuRocket, LuShieldCheck } from "react-icons/lu";
 
-type Value = { title: string; detail?: string; icon: IconType };
+type Value = { title: string; detail: string; icon: IconType };
 
 const highlights: Value[] = [
   {
@@ -32,12 +25,6 @@ const highlights: Value[] = [
       "Small, visible steps every week, measured against the goals that matter to you.",
     icon: LuRocket,
   },
-];
-
-const principles: Value[] = [
-  { title: "Clear communication", icon: LuMessagesSquare },
-  { title: "AI-first thinking", icon: LuBrainCircuit },
-  { title: "Long-term partner", icon: LuHandshake },
 ];
 
 const iconTile =
@@ -85,19 +72,6 @@ const About = () => {
                   </h3>
                   <p className="mt-3 text-[15px] leading-7 text-[#5d5b54]">{detail}</p>
                 </div>
-              </div>
-            </Reveal>
-          ))}
-
-          {principles.map(({ title, icon: Icon }, index) => (
-            <Reveal as="li" key={title} delay={300 + index * 100}>
-              <div className={`${cardClass} flex items-center gap-4 p-5 sm:p-6`}>
-                <span className={iconTile}>
-                  <Icon aria-hidden="true" className="size-5" />
-                </span>
-                <h3 className="text-lg font-medium tracking-[-0.02em] text-ink sm:text-xl">
-                  {title}
-                </h3>
               </div>
             </Reveal>
           ))}
