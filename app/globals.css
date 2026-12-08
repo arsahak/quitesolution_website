@@ -55,13 +55,6 @@ html {
   color: #110d07;
 }
 
-.text-brand-gradient {
-  background: linear-gradient(100deg, #fbb836 0%, #f7801f 48%, #f5671c 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 @keyframes hero-reveal {
   from {
     opacity: 0;
@@ -73,52 +66,8 @@ html {
   }
 }
 
-@keyframes hero-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-@keyframes typing-cursor-blink {
-  0%,
-  45% {
-    opacity: 1;
-  }
-  46%,
-  100% {
-    opacity: 0;
-  }
-}
-
 .hero-reveal {
   animation: hero-reveal 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.hero-reveal-delay {
-  animation-delay: 120ms;
-}
-
-.hero-float {
-  animation: hero-float 5s ease-in-out infinite;
-}
-
-.hero-float-delay {
-  animation-delay: -2.5s;
-}
-
-.typing-cursor {
-  display: inline-block;
-  width: 0.055em;
-  height: 0.78em;
-  margin-left: 0.06em;
-  border-radius: 999px;
-  background: #f7801f;
-  transform: translateY(0.06em);
-  animation: typing-cursor-blink 700ms steps(1, end) infinite;
 }
 
 @keyframes testimonial-marquee {
@@ -128,38 +77,6 @@ html {
   to {
     transform: translateX(-50%);
   }
-}
-
-@keyframes expertise-fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.expertise-fade {
-  animation: expertise-fade-in 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.expertise-card {
-  opacity: 0;
-  transform: translate3d(0, 2rem, 0) scale(0.985);
-  transition:
-    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 700ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 500ms ease,
-    background-color 500ms ease,
-    box-shadow 500ms ease;
-  will-change: opacity, transform;
-}
-
-.expertise-card[data-revealed="true"] {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
 }
 
 @keyframes contact-success-toast-in {
@@ -245,23 +162,158 @@ html {
   }
 }
 
+/* Letter-roll hover: each character slides up and its shadow copy takes its place. */
+.roll-content {
+  display: flex;
+  overflow: hidden;
+  line-height: 1.5;
+  text-shadow: 0 1.5em currentColor;
+}
+
+.roll-char {
+  display: block;
+  backface-visibility: hidden;
+  transition: transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.roll-trigger:is(:hover, :focus-visible) .roll-char {
+  transform: translateY(-1.5em);
+}
+
+@keyframes hero-icon-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-icon-pop {
+  animation: hero-icon-pop 600ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.hero-marquee {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 20%,
+    #000 80%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 20%,
+    #000 80%,
+    transparent
+  );
+}
+
+.hero-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: testimonial-marquee 50s linear infinite;
+}
+
+.hero-marquee:hover .hero-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Scroll reveal, driven by component/ui/Reveal.tsx */
+.reveal {
+  transition:
+    opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+@keyframes typing-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+.typing-dot {
+  animation: typing-dot 1.2s ease-in-out infinite;
+}
+
+@keyframes mega-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mega-card-in {
+  animation: mega-card-in 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes text-shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.text-shimmer {
+  background: linear-gradient(
+    100deg,
+    #fbb836 0%,
+    #f7801f 25%,
+    #ffe1b8 50%,
+    #f7801f 75%,
+    #fbb836 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-shimmer 6s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .hero-reveal,
-  .hero-float,
-  .typing-cursor,
-  .expertise-fade {
+  .mega-card-in,
+  .typing-dot,
+  .text-shimmer,
+  .roll-char,
+  .hero-icon-pop,
+  .hero-marquee-track {
+    animation: none;
+    transition: none;
+  }
+
+  .roll-trigger:is(:hover, :focus-visible) .roll-char {
+    transform: none;
+  }
+
+  .hero-reveal {
     animation: none;
   }
 
-  .expertise-card,
-  .expertise-card[data-revealed="true"] {
+  .reveal[data-reveal="hidden"] {
     opacity: 1;
     transform: none;
-    transition: none;
   }
 
   .testimonial-marquee {

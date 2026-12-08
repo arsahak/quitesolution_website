@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import CommunityNewsletter from "@/component/layout/CommunityNewsletter";
 import Footer from "@/component/layout/Footer";
 import Navbar from "@/component/layout/Navbar";
 import { siteConfig } from "@/lib/site";
@@ -15,15 +16,6 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const themeInitializer = `
-  try {
-    const savedTheme = localStorage.getItem("portfolio-theme");
-    document.documentElement.dataset.theme =
-      savedTheme === "light" || savedTheme === "dark" ? savedTheme : "light";
-  } catch {
-    document.documentElement.dataset.theme = "light";
-  }
-`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -82,8 +74,10 @@ const organizationJsonLd = {
   telephone: siteConfig.phone,
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Dhaka",
-    addressCountry: "BD",
+    streetAddress: `${siteConfig.address.street}, ${siteConfig.address.area}, ${siteConfig.address.locality}`,
+    addressLocality: siteConfig.address.city,
+    postalCode: siteConfig.address.postalCode,
+    addressCountry: siteConfig.address.countryCode,
   },
   sameAs: Object.values(siteConfig.socials),
 };
@@ -97,7 +91,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitializer }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -116,6 +109,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main-content" className="flex flex-1 flex-col">
           {children}
         </main>
+        <CommunityNewsletter />
         <Footer />
       </body>
     </html>

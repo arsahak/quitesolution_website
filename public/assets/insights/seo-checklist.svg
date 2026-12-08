@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="825" viewBox="0 0 1200 825" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbb836"/><stop offset="0.55" stop-color="#f7801f"/><stop offset="1" stop-color="#f0601a"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" stroke="#110d07" stroke-opacity="0.08" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="825" fill="url(#bg)"/>
+  <rect width="1200" height="825" fill="url(#grid)"/>
+  <circle cx="160" cy="140" r="260" stroke="#ffffff" stroke-opacity="0.18" stroke-width="60"/>
+  <!-- chart card -->
+  <rect x="180" y="200" width="560" height="440" rx="36" fill="#ffffff"/>
+  <rect x="220" y="244" width="180" height="16" rx="8" fill="#110d07" fill-opacity="0.75"/>
+  <rect x="220" y="274" width="120" height="12" rx="6" fill="#110d07" fill-opacity="0.25"/>
+  <rect x="240" y="500" width="56" height="100" rx="12" fill="#fbf1e6"/>
+  <rect x="320" y="460" width="56" height="140" rx="12" fill="#fbf1e6"/>
+  <rect x="400" y="420" width="56" height="180" rx="12" fill="#fbd9b5"/>
+  <rect x="480" y="370" width="56" height="230" rx="12" fill="#f9b27a"/>
+  <rect x="560" y="320" width="56" height="280" rx="12" fill="#f7801f"/>
+  <rect x="640" y="300" width="56" height="300" rx="12" fill="#110d07"/>
+  <!-- search card -->
+  <rect x="640" y="140" width="400" height="96" rx="48" fill="#110d07"/>
+  <circle cx="696" cy="188" r="18" stroke="#fbb836" stroke-width="6"/>
+  <path d="M709 201l14 14" stroke="#fbb836" stroke-width="6" stroke-linecap="round"/>
+  <rect x="740" y="180" width="230" height="16" rx="8" fill="#ffffff" fill-opacity="0.75"/>
+  <!-- checklist card -->
+  <rect x="780" y="360" width="300" height="300" rx="32" fill="#110d07"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <rect x="820" y="404" width="36" height="36" rx="10" fill="#f7801f"/><path d="M829 422l7 7 13-14" stroke="#110d07" stroke-width="5"/>
+    <rect x="872" y="414" width="160" height="14" rx="7" fill="#ffffff" fill-opacity="0.8"/>
+    <rect x="820" y="474" width="36" height="36" rx="10" fill="#f7801f"/><path d="M829 492l7 7 13-14" stroke="#110d07" stroke-width="5"/>
+    <rect x="872" y="484" width="130" height="14" rx="7" fill="#ffffff" fill-opacity="0.8"/>
+    <rect x="820" y="544" width="36" height="36" rx="10" stroke="#ffffff" stroke-opacity="0.4" stroke-width="3"/>
+    <rect x="872" y="554" width="150" height="14" rx="7" fill="#ffffff" fill-opacity="0.35"/>
+  </g>
+</svg>

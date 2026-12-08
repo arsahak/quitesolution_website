@@ -3,6 +3,7 @@ import {
   getInsightAction,
   type InsightCategoryRef,
 } from "@/app/actions/insights";
+import { getSampleInsight } from "@/lib/sampleInsights";
 import { InsightOgImage } from "./shared-insight-og";
 
 export const size = { width: 1200, height: 630 };
@@ -14,14 +15,17 @@ export default async function Image({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const res = await getInsightAction(slug);
-  const insight = res.ok ? res.data : null;
+  const sample = getSampleInsight(slug);
+  const res = sample ? null : await getInsightAction(slug);
+  const insight = res?.ok ? res.data : null;
 
-  const title = insight?.title || "QuiteSolution — Insight";
+  const title = sample?.title || insight?.title || "QuiteSolution — Insight";
   const category =
+    sample?.category ||
     insight?.category.find(
       (item): item is InsightCategoryRef => typeof item !== "string",
-    )?.name || "Insight";
+    )?.name ||
+    "Insight";
 
   return new ImageResponse(
     (

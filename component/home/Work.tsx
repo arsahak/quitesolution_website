@@ -7,13 +7,15 @@ import {
   type PortfolioCategory,
   type PortfolioCategoryRef,
 } from "@/app/actions/portfolio";
-import PortfolioCard from "@/component/work/PortfolioCard";
+import Reveal from "@/component/ui/Reveal";
+import RollLink from "@/component/ui/RollLink";
+import SectionHeader from "@/component/ui/SectionHeader";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { BsArrowLeft, BsArrowRight, BsArrowUpRight } from "react-icons/bs";
+import { BsArrowLeft, BsArrowRight } from "react-icons/bs";
 import { FaAward } from "react-icons/fa6";
-import { LuFolderOpen, LuImageOff, LuRefreshCw } from "react-icons/lu";
+import { LuArrowUpRight, LuFolderOpen, LuImageOff, LuRefreshCw } from "react-icons/lu";
 
 const PROJECT_LIMIT = 6;
 
@@ -37,91 +39,65 @@ const formatProjectDate = (value?: string) => {
   });
 };
 
-const FeaturedPortfolioCard = ({ portfolio }: { portfolio: Portfolio }) => (
+const ProjectCard = ({
+  portfolio,
+  featured = false,
+}: {
+  portfolio: Portfolio;
+  featured?: boolean;
+}) => (
   <Link
     href={`/work/${portfolio.slug}`}
-    className="group relative flex h-full min-h-[22rem] overflow-hidden rounded-[2rem] bg-ink text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+    className="group flex h-full flex-col rounded-[28px] border border-black/[0.08] bg-white p-2.5 transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-[0_28px_60px_-30px_rgba(17,13,7,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
   >
-    {portfolio.featureImage ? (
-      <Image
-        src={portfolio.featureImage}
-        alt={portfolio.title}
-        fill
-        sizes="(max-width: 1024px) 100vw, 60vw"
-        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-      />
-    ) : (
-      <div className="absolute inset-0 flex items-center justify-center bg-[#271e13] text-white/25">
-        <LuImageOff aria-hidden="true" className="size-10" />
-      </div>
-    )}
-
     <div
-      aria-hidden="true"
-      className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-black/5"
-    />
+      className={`relative overflow-hidden rounded-[20px] bg-home-tint ${
+        featured ? "aspect-[16/10] lg:aspect-auto lg:min-h-[22rem] lg:flex-1" : "aspect-[16/10]"
+      }`}
+    >
+      {portfolio.featureImage ? (
+        <Image
+          src={portfolio.featureImage}
+          alt={portfolio.title}
+          fill
+          sizes={featured ? "(max-width: 1024px) 100vw, 66vw" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"}
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+        />
+      ) : (
+        <div className="absolute inset-0 grid place-items-center text-brand-ink/40">
+          <LuImageOff aria-hidden="true" className="size-9" />
+        </div>
+      )}
 
-    <div className="absolute inset-x-0 bottom-0 z-10 p-6 sm:p-8">
-      <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em] text-white/65">
-        <span className="rounded-full bg-brand-amber px-3 py-1.5 font-semibold text-ink">
-          {featuredCategoryName(portfolio)}
+      {portfolio.isBestProject && (
+        <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-ink/85 px-3 py-1.5 text-xs font-semibold text-brand-amber backdrop-blur-md">
+          <FaAward aria-hidden="true" className="size-3.5" />
+          Best project
         </span>
-        <span>{formatProjectDate(portfolio.createdAt)}</span>
-      </div>
-      <h3 className="text-[clamp(1.5rem,2.6vw,2rem)] font-semibold leading-[1.08] tracking-[-0.045em]">
-        {portfolio.title}
-      </h3>
+      )}
     </div>
 
-    <span className="absolute right-5 top-5 z-10 grid size-11 place-items-center rounded-full border border-white/25 bg-black/20 backdrop-blur-md transition duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:bg-brand-amber group-hover:text-ink">
-      <BsArrowUpRight aria-hidden="true" className="size-5" />
-    </span>
-  </Link>
-);
-
-const OverlayPortfolioCard = ({ portfolio }: { portfolio: Portfolio }) => (
-  <Link
-    href={`/work/${portfolio.slug}`}
-    className="group relative flex aspect-video w-full flex-col justify-end overflow-hidden rounded-xl bg-ink text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
-  >
-    {portfolio.featureImage ? (
-      <Image
-        src={portfolio.featureImage}
-        alt={portfolio.title}
-        fill
-        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-        className="object-cover transition-transform duration-500 group-hover:scale-[1.05]"
-      />
-    ) : (
-      <div className="absolute inset-0 flex items-center justify-center bg-[#271e13] text-white/25">
-        <LuImageOff aria-hidden="true" className="size-8" />
+    <div className="flex items-start justify-between gap-4 px-3 pb-3 pt-5 sm:px-4 sm:pb-4">
+      <div className="min-w-0">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-ink">
+          {featuredCategoryName(portfolio)}
+          <span className="text-[#9a978e]"> · {formatProjectDate(portfolio.createdAt)}</span>
+        </p>
+        <h3
+          className={`mt-2 font-medium leading-snug tracking-[-0.02em] text-ink ${
+            featured ? "text-2xl sm:text-[28px]" : "text-xl"
+          }`}
+        >
+          {portfolio.title}
+        </h3>
       </div>
-    )}
-
-    <div
-      aria-hidden="true"
-      className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-black/0"
-    />
-
-    {portfolio.isBestProject && (
-      <span
-        title="Best Project"
-        aria-label="Best Project"
-        className="absolute right-3 top-3 z-10 text-[#f5b700] drop-shadow-[0_1px_3px_rgba(0,0,0,0.4)]"
-      >
-        <FaAward size={20} />
+      <span className="grid size-11 shrink-0 place-items-center rounded-full border-2 border-brand/15 text-brand-ink transition-colors duration-300 group-hover:border-brand group-hover:bg-brand group-hover:text-ink">
+        <span aria-hidden="true" className="relative block size-[18px] overflow-hidden">
+          <LuArrowUpRight className="absolute inset-0 size-full transition-transform duration-300 group-hover:-translate-y-5 group-hover:translate-x-5" />
+          <LuArrowUpRight className="absolute inset-0 size-full -translate-x-5 translate-y-5 transition-transform duration-300 group-hover:translate-x-0 group-hover:translate-y-0" />
+        </span>
       </span>
-    )}
-
-    <div className="relative z-10 p-5">
-      <h3 className="text-lg font-semibold leading-snug tracking-[-0.02em] transition-colors group-hover:text-brand-amber">
-        {portfolio.title}
-      </h3>
     </div>
-
-    <span className="pointer-events-none absolute bottom-4 right-4 z-10 grid size-9 place-items-center rounded-full bg-white text-ink opacity-0 shadow-lg transition-all duration-300 group-hover:opacity-100">
-      <BsArrowUpRight size={16} />
-    </span>
   </Link>
 );
 
@@ -247,39 +223,30 @@ const Work = () => {
     <section
       id="work"
       aria-labelledby="work-heading"
-      className="border-b border-black/8 bg-[#f7f5ef] py-20 transition-colors dark:border-white/10 dark:bg-ink sm:py-24 lg:py-28"
+      className="bg-background py-16 sm:py-24 lg:py-28"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="mb-8 flex items-center gap-4">
-          <p className="shrink-0 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-brand-ink dark:text-brand-amber">
-            03 / Ideas put into practice
-          </p>
-          <span
-            aria-hidden="true"
-            className="h-px flex-1 bg-black/10 dark:bg-white/10"
-          />
-        </div>
-
-        <div className="grid items-end gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-          <h2
+        <Reveal>
+          <SectionHeader
             id="work-heading"
-            className="text-[clamp(2.8rem,6.5vw,5.5rem)] font-semibold leading-none tracking-[-0.065em] text-ink dark:text-[#f5f3ed]"
-          >
-            Selected work
-            <span className="text-brand-ink dark:text-brand-soft">.</span>
-          </h2>
-          <p className="max-w-xl text-base leading-7 text-[#66635b] dark:text-white/65">
-            A closer look at what we build. Explore the projects, the thinking
-            behind them, and the technologies that bring each idea to life.
-          </p>
-        </div>
+            eyebrow="Our work"
+            title={
+              <>
+                Real projects for real businesses —{" "}
+                <span className="text-[#9a978e]">built to last and built to grow.</span>
+              </>
+            }
+            description="A closer look at what we build: the products, the thinking behind them and the technology that brings each idea to life."
+            action={<RollLink href="/work" text="View all projects" />}
+          />
+        </Reveal>
 
-        <div className="relative mt-10 border-y border-black/10 py-5 dark:border-white/10 lg:mt-12">
+        <div className="relative mt-12 sm:mt-14">
           <div
             ref={scrollerRef}
             aria-label="Filter projects by category"
             role="group"
-            className="flex items-center gap-2 overflow-x-auto scroll-smooth scrollbar-none [-ms-overflow-style:none]"
+            className="flex items-center gap-2 overflow-x-auto scroll-smooth [-ms-overflow-style:none] [scrollbar-width:none]"
           >
             {filters.map((filter) => (
               <button
@@ -288,10 +255,10 @@ const Work = () => {
                 aria-pressed={activeCategory === filter.id}
                 aria-controls="home-projects"
                 onClick={() => selectCategory(filter.id)}
-                className={`min-h-11 shrink-0 rounded-full px-5 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                className={`min-h-11 shrink-0 cursor-pointer rounded-full border px-5 py-2 text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
                   activeCategory === filter.id
-                    ? "bg-ink text-white dark:bg-[#f5f3ed] dark:text-ink"
-                    : "text-[#66635b] hover:bg-black/5 hover:text-ink dark:text-white/60 dark:hover:bg-white/10 dark:hover:text-white"
+                    ? "border-ink bg-ink text-white"
+                    : "border-black/10 bg-white text-[#3b3933] hover:border-brand/50 hover:text-ink"
                 }`}
               >
                 {filter.name}
@@ -303,15 +270,15 @@ const Work = () => {
             <>
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0 w-12 bg-linear-to-r from-[#f7f5ef] to-transparent dark:from-ink"
+                className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-linear-to-r from-background to-transparent"
               />
               <button
                 type="button"
                 onClick={() => scrollFiltersBy(-1)}
                 aria-label="Scroll categories left"
-                className="absolute left-0 top-1/2 flex -translate-y-1/2 items-center justify-center text-ink transition-colors hover:text-brand-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand dark:text-white/85 dark:hover:text-brand-soft"
+                className="absolute left-0 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-ink text-white transition-colors hover:bg-brand hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
-                <BsArrowLeft aria-hidden="true" className="size-6" />
+                <BsArrowLeft aria-hidden="true" className="size-4" />
               </button>
             </>
           )}
@@ -320,40 +287,36 @@ const Work = () => {
             <>
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-linear-to-l from-[#f7f5ef] to-transparent dark:from-ink"
+                className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-linear-to-l from-background to-transparent"
               />
               <button
                 type="button"
                 onClick={() => scrollFiltersBy(1)}
                 aria-label="Scroll categories right"
-                className="absolute right-0 top-1/2 flex -translate-y-1/2 items-center justify-center text-ink transition-colors hover:text-brand-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand dark:text-white/85 dark:hover:text-brand-soft"
+                className="absolute right-0 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-ink text-white transition-colors hover:bg-brand hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
-                <BsArrowRight aria-hidden="true" className="size-6" />
+                <BsArrowRight aria-hidden="true" className="size-4" />
               </button>
             </>
           )}
         </div>
 
-        <div id="home-projects" aria-busy={loading} className="mt-8 sm:mt-10">
+        <div id="home-projects" aria-busy={loading} className="mt-8">
           {loading ? (
             <div role="status">
               <span className="sr-only">Loading projects…</span>
-              <div
-                aria-hidden="true"
-                className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-              >
+              <div aria-hidden="true" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {Array.from({ length: PROJECT_LIMIT }, (_, index) => (
                   <div
                     key={index}
-                    className={`flex flex-col overflow-hidden rounded-xl border border-black/8 bg-white/50 motion-safe:animate-pulse dark:border-white/10 dark:bg-white/[0.03] ${
+                    className={`flex flex-col rounded-[28px] border border-black/[0.08] bg-white p-2.5 motion-safe:animate-pulse ${
                       index === 0 ? "sm:col-span-2 lg:row-span-2" : ""
                     }`}
                   >
-                    <div className="aspect-video bg-black/5 dark:bg-white/5" />
-                    <div className="flex-1 space-y-3 p-5">
-                      <div className="h-5 w-3/4 rounded bg-black/5 dark:bg-white/5" />
-                      <div className="h-3 w-full rounded bg-black/5 dark:bg-white/5" />
-                      <div className="h-3 w-2/3 rounded bg-black/5 dark:bg-white/5" />
+                    <div className={`rounded-[20px] bg-home-tint ${index === 0 ? "aspect-[16/10] lg:flex-1" : "aspect-[16/10]"}`} />
+                    <div className="space-y-3 px-4 pb-4 pt-5">
+                      <div className="h-3 w-1/3 rounded-full bg-black/[0.06]" />
+                      <div className="h-5 w-3/4 rounded-full bg-black/[0.06]" />
                     </div>
                   </div>
                 ))}
@@ -362,21 +325,17 @@ const Work = () => {
           ) : error ? (
             <div
               role="alert"
-              className="rounded-2xl border border-dashed border-black/15 px-5 py-14 text-center dark:border-white/15"
+              className="rounded-[28px] border border-dashed border-black/15 bg-white px-5 py-16 text-center"
             >
-              <p className="text-base font-medium text-[#393832] dark:text-white/85">
-                Projects couldn&apos;t be loaded.
-              </p>
-              <p className="mt-2 text-sm text-[#77746b] dark:text-white/60">
-                Please try again in a moment.
-              </p>
+              <p className="text-lg font-medium text-ink">Projects couldn&apos;t be loaded.</p>
+              <p className="mt-2 text-[15px] text-[#77746b]">Please try again in a moment.</p>
               <button
                 type="button"
                 onClick={() => {
                   setLoading(true);
                   setRetry((value) => value + 1);
                 }}
-                className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border border-black/15 px-5 text-sm font-semibold text-ink transition-colors hover:border-brand hover:text-brand-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand dark:border-white/20 dark:text-white/85 dark:hover:text-brand-soft"
+                className="mt-6 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-black/15 px-5 text-sm font-semibold text-ink transition-colors hover:border-brand hover:text-brand-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
                 <LuRefreshCw aria-hidden="true" className="size-4" />
                 Try again
@@ -385,18 +344,15 @@ const Work = () => {
           ) : portfolios.length === 0 ? (
             <div
               role="status"
-              className="rounded-2xl border border-dashed border-black/15 px-5 py-14 text-center dark:border-white/15"
+              className="rounded-[28px] border border-dashed border-black/15 bg-white px-5 py-16 text-center"
             >
-              <LuFolderOpen
-                aria-hidden="true"
-                className="mx-auto mb-4 size-8 text-brand-ink dark:text-brand-soft"
-              />
-              <p className="text-base font-medium text-[#393832] dark:text-white/85">
-                {activeCategory
-                  ? "No projects in this category yet."
-                  : "New projects are on the way."}
+              <span className="mx-auto mb-5 grid size-12 place-items-center rounded-2xl bg-home-tint text-brand-ink">
+                <LuFolderOpen aria-hidden="true" className="size-5" />
+              </span>
+              <p className="text-lg font-medium text-ink">
+                {activeCategory ? "No projects in this category yet." : "New projects are on the way."}
               </p>
-              <p className="mt-2 text-sm text-[#77746b] dark:text-white/60">
+              <p className="mt-2 text-[15px] text-[#77746b]">
                 {activeCategory
                   ? "Choose another category to explore more work."
                   : "Check back soon to see what we’ve been building."}
@@ -404,51 +360,42 @@ const Work = () => {
             </div>
           ) : (
             <div
-              className={`grid gap-6 ${portfolios.length === 1 ? "grid-cols-1" : portfolios.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3"}`}
+              className={`grid gap-4 ${
+                portfolios.length === 1
+                  ? "grid-cols-1"
+                  : portfolios.length === 2
+                    ? "sm:grid-cols-2"
+                    : "sm:grid-cols-2 lg:grid-cols-3"
+              }`}
             >
               {orderedPortfolios.map((portfolio, index) => {
                 const isFeatured = orderedPortfolios.length > 2 && index === 0;
                 return (
-                  <div
+                  <Reveal
                     key={portfolio._id}
-                    className={
-                      isFeatured
-                        ? "sm:col-span-2 lg:row-span-2 [&>a]:h-full"
-                        : undefined
-                    }
+                    delay={(index % 3) * 80}
+                    className={isFeatured ? "sm:col-span-2 lg:row-span-2" : undefined}
                   >
-                    {isFeatured ? (
-                      <FeaturedPortfolioCard portfolio={portfolio} />
-                    ) : orderedPortfolios.length === 1 ? (
-                      <PortfolioCard portfolio={portfolio} showcase />
-                    ) : (
-                      <OverlayPortfolioCard portfolio={portfolio} />
-                    )}
-                  </div>
+                    <ProjectCard
+                      portfolio={portfolio}
+                      featured={isFeatured || orderedPortfolios.length === 1}
+                    />
+                  </Reveal>
                 );
               })}
             </div>
           )}
         </div>
 
-        <div className="mt-9 flex flex-col gap-5 border-t border-black/10 pt-6 dark:border-white/10 sm:flex-row sm:items-center sm:justify-between">
-          <p
-            aria-live="polite"
-            aria-atomic="true"
-            className="text-sm text-[#77746b] dark:text-white/55"
-          >
-            {!loading && !error && portfolios.length > 0
-              ? `Showing ${portfolios.length} of ${total} ${activeCategory ? "projects in this category" : "projects"}`
-              : "Explore the full project collection."}
-          </p>
-          <Link
-            href="/work"
-            className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-ink px-6 text-sm font-semibold text-white transition-colors hover:bg-brand hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand dark:bg-[#f5f3ed] dark:text-ink dark:hover:bg-brand-amber"
-          >
-            View all projects
-            <BsArrowUpRight aria-hidden="true" className="size-4" />
-          </Link>
-        </div>
+        <p
+          aria-live="polite"
+          aria-atomic="true"
+          className="mt-8 text-center text-sm text-[#77746b]"
+        >
+          {!loading && !error && portfolios.length > 0
+            ? `Showing ${portfolios.length} of ${total} ${activeCategory ? "projects in this category" : "projects"}`
+            : ""}
+        </p>
       </div>
     </section>
   );

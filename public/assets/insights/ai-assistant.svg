@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="825" viewBox="0 0 1200 825" fill="none">
+  <defs>
+    <radialGradient id="g1" cx="0.75" cy="0.2" r="0.8">
+      <stop offset="0" stop-color="#f7801f" stop-opacity="0.55"/>
+      <stop offset="0.6" stop-color="#f7801f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbb836"/><stop offset="0.55" stop-color="#f7801f"/><stop offset="1" stop-color="#f5671c"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.08"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="825" fill="#0a0705"/>
+  <rect width="1200" height="825" fill="url(#dots)"/>
+  <rect width="1200" height="825" fill="url(#g1)"/>
+  <!-- user bubble -->
+  <rect x="520" y="190" width="500" height="96" rx="36" fill="#ffffff"/>
+  <rect x="560" y="226" width="300" height="14" rx="7" fill="#110d07" fill-opacity="0.8"/>
+  <rect x="560" y="252" width="190" height="12" rx="6" fill="#110d07" fill-opacity="0.35"/>
+  <circle cx="1068" cy="238" r="30" fill="#ffffff" fill-opacity="0.12"/>
+  <!-- ai bubble -->
+  <circle cx="200" cy="420" r="40" fill="url(#brand)"/>
+  <rect x="186" y="404" width="28" height="22" rx="7" stroke="#110d07" stroke-width="5"/>
+  <circle cx="195" cy="415" r="3" fill="#110d07"/><circle cx="205" cy="415" r="3" fill="#110d07"/>
+  <rect x="264" y="350" width="560" height="200" rx="36" fill="#1d1610" stroke="#ffffff" stroke-opacity="0.1" stroke-width="2"/>
+  <rect x="304" y="392" width="420" height="14" rx="7" fill="#ffffff" fill-opacity="0.85"/>
+  <rect x="304" y="422" width="460" height="12" rx="6" fill="#ffffff" fill-opacity="0.35"/>
+  <rect x="304" y="448" width="380" height="12" rx="6" fill="#ffffff" fill-opacity="0.35"/>
+  <circle cx="314" cy="502" r="8" fill="#f7801f"/><circle cx="342" cy="502" r="8" fill="#f7801f" fill-opacity="0.6"/><circle cx="370" cy="502" r="8" fill="#f7801f" fill-opacity="0.3"/>
+  <!-- input bar -->
+  <rect x="200" y="640" width="800" height="84" rx="42" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+  <rect x="248" y="676" width="260" height="12" rx="6" fill="#ffffff" fill-opacity="0.3"/>
+  <circle cx="956" cy="682" r="28" fill="url(#brand)"/>
+  <path d="M944 682h24M958 672l10 10-10 10" stroke="#110d07" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

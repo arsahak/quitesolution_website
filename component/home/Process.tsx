@@ -1,9 +1,10 @@
+import Reveal from "@/component/ui/Reveal";
+import RollLink from "@/component/ui/RollLink";
+import SectionHeader from "@/component/ui/SectionHeader";
 import type { IconType } from "react-icons";
 import {
-  LuArrowDownRight,
   LuBookOpen,
   LuChartNoAxesCombined,
-  LuCircleCheckBig,
   LuCodeXml,
   LuCompass,
   LuEye,
@@ -28,7 +29,6 @@ type ProcessPhase = {
   label: string;
   summary: string;
   icon: IconType;
-  accent: "amber" | "brand" | "neutral";
   steps: ProcessStep[];
 };
 
@@ -38,7 +38,6 @@ const phases: ProcessPhase[] = [
     label: "Discover",
     summary: "Turn curiosity and ambiguity into a problem worth solving.",
     icon: LuCompass,
-    accent: "amber",
     steps: [
       {
         number: "01",
@@ -68,7 +67,6 @@ const phases: ProcessPhase[] = [
     label: "Create",
     summary: "Turn the plan into a reliable product through focused increments.",
     icon: LuCodeXml,
-    accent: "brand",
     steps: [
       {
         number: "04",
@@ -98,7 +96,6 @@ const phases: ProcessPhase[] = [
     label: "Evolve",
     summary: "Use real-world signals to keep the product healthy and moving.",
     icon: LuRefreshCcw,
-    accent: "neutral",
     steps: [
       {
         number: "07",
@@ -125,169 +122,100 @@ const phases: ProcessPhase[] = [
   },
 ];
 
-const phaseStyles = {
-  amber: {
-    card: "border-brand-amber/25 bg-brand-amber/[0.06]",
-    icon: "bg-brand-amber text-ink",
-    label: "text-brand-amber",
-    step: "group-hover:border-brand-amber/30 group-hover:bg-brand-amber/[0.05]",
-  },
-  brand: {
-    card: "border-brand/45 bg-gradient-to-b from-brand/30 via-brand/10 to-brand/[0.04]",
-    icon: "bg-brand text-ink",
-    label: "text-brand-amber",
-    step: "border-white/15 bg-white/[0.07] group-hover:bg-white/[0.12]",
-  },
-  neutral: {
-    card: "border-white/12 bg-white/[0.035]",
-    icon: "bg-brand-soft text-ink",
-    label: "text-brand-soft",
-    step: "group-hover:border-brand-soft/30 group-hover:bg-brand-soft/[0.05]",
-  },
-};
-
 const Process = () => {
   return (
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="relative overflow-hidden border-b border-white/10 bg-ink py-20 text-white sm:py-24 lg:py-28"
+      className="relative isolate overflow-hidden bg-background py-16 text-ink sm:py-24 lg:py-28"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-25 [background-image:radial-gradient(rgba(255,255,255,0.15)_0.7px,transparent_0.7px)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent_65%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-48 -top-48 size-[36rem] rounded-full border-[7rem] border-brand/[0.08]"
-      />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute -right-40 top-10 size-[32rem] rounded-full bg-brand/10 blur-[120px]" />
+      </div>
 
-      <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="mb-8 flex items-center gap-4">
-          <p className="shrink-0 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-brand-amber">
-            04 / How we work
-          </p>
-          <span aria-hidden="true" className="h-px flex-1 bg-white/10" />
-        </div>
-
-        <div className="grid items-end gap-7 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-          <h2
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
+        <Reveal>
+          <SectionHeader
             id="process-heading"
-            className="max-w-4xl text-[clamp(3rem,7vw,6rem)] font-semibold leading-[0.92] tracking-[-0.07em] text-[#f5f3ed]"
-          >
-            From idea to
-            <span className="text-brand-gradient block pb-[0.06em]">evolution.</span>
-          </h2>
-          <div className="max-w-xl">
-            <p className="text-base leading-7 text-white/65">
-              We learn enough to ask better questions, plan with the evidence we
-              have, build in small steps, and use every release to improve the next.
-            </p>
-            <div className="mt-5 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-white/35">
-              Learn
-              <span aria-hidden="true">→</span>
-              Build
-              <span aria-hidden="true">→</span>
-              Measure
-              <span aria-hidden="true">→</span>
-              Repeat
-            </div>
-          </div>
-        </div>
+            eyebrow="How we work"
+            title={
+              <>
+                A clear process, from first idea —{" "}
+                <span className="text-[#9a978e]">to a product that keeps getting better.</span>
+              </>
+            }
+            description="We learn enough to ask better questions, build in small visible steps, and use every release to improve the next one."
+            action={<RollLink href="/contact" text="Start a project" />}
+          />
+        </Reveal>
 
-        <div className="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-3">
+        <ol className="mt-12 grid gap-4 sm:mt-16 lg:grid-cols-3">
           {phases.map((phase, phaseIndex) => {
-            const PhaseIcon = phase.icon;
-            const styles = phaseStyles[phase.accent];
+            const highlighted = phaseIndex === 1;
 
             return (
-              <article
-                key={phase.label}
-                aria-labelledby={`process-phase-${phaseIndex}`}
-                className={`group/phase relative flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] border p-5 sm:p-6 ${styles.card}`}
-              >
-                <div className="mb-7 flex items-start justify-between gap-5 border-b border-white/12 pb-6">
-                  <div className="flex items-start gap-4">
-                    <span className={`grid size-12 shrink-0 place-items-center rounded-2xl ${styles.icon}`}>
-                      <PhaseIcon aria-hidden="true" className="size-5" />
+              <Reveal as="li" key={phase.label} delay={phaseIndex * 100}>
+                <article
+                  aria-labelledby={`process-phase-${phaseIndex}`}
+                  className={`relative flex h-full flex-col overflow-hidden rounded-[28px] border p-7 sm:p-8 ${
+                    highlighted
+                      ? "border-brand/40 bg-[#0a0705] text-white shadow-[0_30px_70px_-40px_rgba(247,128,31,0.9)]"
+                      : "border-black/[0.08] bg-white"
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -right-2 -top-6 select-none text-[8rem] font-semibold leading-none tracking-[-0.06em] ${highlighted ? "text-white/[0.06]" : "text-ink/[0.04]"}`}
+                  >
+                    0{phaseIndex + 1}
+                  </span>
+
+                  <div className="flex items-center gap-4">
+                    <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[linear-gradient(150deg,#fbb836_0%,#f7801f_55%,#f5671c_100%)] text-ink shadow-[0_14px_30px_-12px_rgba(247,128,31,0.8)]">
+                      <phase.icon aria-hidden="true" className="size-5" />
                     </span>
                     <div>
-                      <p className={`font-mono text-[10px] uppercase tracking-[0.18em] ${styles.label}`}>
+                      <p className={`text-xs font-semibold uppercase tracking-[0.18em] ${highlighted ? "text-brand-amber" : "text-brand-ink"}`}>
                         {phase.phase}
                       </p>
                       <h3
                         id={`process-phase-${phaseIndex}`}
-                        className="mt-1.5 text-2xl font-semibold tracking-[-0.04em] text-white"
+                        className="text-2xl font-medium tracking-[-0.02em]"
                       >
                         {phase.label}
                       </h3>
                     </div>
                   </div>
-                  {phaseIndex < phases.length - 1 && (
-                    <LuArrowDownRight
+
+                  <p className={`mt-5 text-[15px] leading-7 ${highlighted ? "text-white/70" : "text-[#5d5b54]"}`}>{phase.summary}</p>
+
+                  <ol className={`relative mt-8 space-y-6 border-t pt-8 ${highlighted ? "border-white/10" : "border-black/[0.08]"}`}>
+                    <span
                       aria-hidden="true"
-                      className="mt-2 hidden size-5 shrink-0 text-white/25 lg:block"
+                      className="absolute bottom-3 left-[1.1875rem] top-11 w-px bg-gradient-to-b from-brand/60 to-transparent"
                     />
-                  )}
-                </div>
-
-                <p className="mb-6 min-h-12 text-sm leading-6 text-white/60">
-                  {phase.summary}
-                </p>
-
-                <ol className="space-y-2.5">
-                  {phase.steps.map((step) => {
-                    const StepIcon = step.icon;
-
-                    return (
-                      <li
-                        key={step.number}
-                        className={`group rounded-2xl border border-white/[0.08] bg-black/10 p-4 transition-colors ${styles.step}`}
-                      >
-                        <div className="flex items-start gap-3.5">
-                          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white/[0.07] text-white/70">
-                            <StepIcon aria-hidden="true" className="size-4" />
-                          </span>
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-center justify-between gap-3">
-                              <h4 className="text-sm font-semibold text-white">
-                                {step.title}
-                              </h4>
-                              <span className="font-mono text-[9px] text-white/30">
-                                {step.number}
-                              </span>
-                            </div>
-                            <p className="mt-2 text-xs leading-5 text-white/55">
-                              {step.description}
-                            </p>
-                          </div>
+                    {phase.steps.map((step) => (
+                      <li key={step.number} className="relative flex gap-4">
+                        <span className={`relative z-10 grid size-10 shrink-0 place-items-center rounded-full border ${highlighted ? "border-white/15 bg-[#14100b] text-brand-amber" : "border-black/10 bg-home-tint text-brand-ink"}`}>
+                          <step.icon aria-hidden="true" className="size-4" />
+                        </span>
+                        <div className="pt-1.5">
+                          <p className="flex items-baseline gap-2">
+                            <span className={`font-mono text-xs ${highlighted ? "text-white/40" : "text-[#9a978e]"}`}>{step.number}</span>
+                            <span className="text-[17px] font-semibold">{step.title}</span>
+                          </p>
+                          <p className={`mt-1.5 text-[15px] leading-6 ${highlighted ? "text-white/60" : "text-[#6f6c64]"}`}>
+                            {step.description}
+                          </p>
                         </div>
                       </li>
-                    );
-                  })}
-                </ol>
-              </article>
+                    ))}
+                  </ol>
+                </article>
+              </Reveal>
             );
           })}
-        </div>
-
-        <div className="mt-6 grid gap-5 rounded-[1.75rem] border border-white/12 bg-white/[0.035] p-5 sm:grid-cols-[auto_1fr_auto] sm:items-center sm:p-6">
-          <span className="grid size-12 place-items-center rounded-full border border-brand-amber/25 bg-brand-amber/10 text-brand-amber">
-            <LuRefreshCcw aria-hidden="true" className="size-5" />
-          </span>
-          <div>
-            <p className="text-lg font-semibold tracking-[-0.025em] text-white">
-              Every release begins the next learning cycle.
-            </p>
-            <p className="mt-1 text-sm leading-6 text-white/50">
-              Real use creates better evidence, and better evidence shapes a stronger next version.
-            </p>
-          </div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-brand-amber">
-            <LuCircleCheckBig aria-hidden="true" className="size-4" />
-            Learn continuously
-          </div>
-        </div>
+        </ol>
       </div>
     </section>
   );

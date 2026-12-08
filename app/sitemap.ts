@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { listPortfoliosAction } from "@/app/actions/portfolio";
 import { listInsightsAction } from "@/app/actions/insights";
+import { sampleInsights } from "@/lib/sampleInsights";
 import { siteConfig } from "@/lib/site";
 
 const SITE_URL = siteConfig.url;
@@ -48,6 +49,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    {
+      url: `${SITE_URL}/contact`,
+      lastModified: new Date(),
+      changeFrequency: "yearly",
+      priority: 0.8,
+    },
+    ...sampleInsights.map((article) => ({
+      url: `${SITE_URL}/insights/${article.slug}`,
+      lastModified: article.date,
+      changeFrequency: "yearly" as const,
+      priority: 0.6,
+    })),
     ...portfolioEntries,
     ...insightEntries,
   ];
