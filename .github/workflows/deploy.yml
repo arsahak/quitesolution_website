@@ -1,0 +1,41 @@
+name: Deploy to VPS
+
+# Every push to main (from any machine, or a merged PR) rebuilds and restarts
+# quitesolution.com on the Contabo VPS. Can also be run by hand from the Actions tab.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# One deploy at a time; a newer push waits for the running one instead of cancelling it mid-build.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Set up SSH key
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          echo "${{ secrets.VPS_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+
+      # The key is locked on the server to /var/www/quitesolution/ci-deploy.sh,
+      # which pulls origin/main, runs npm ci + build, and reloads the PM2 app.
+      - name: Deploy
+        run: ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes deploy@${{ secrets.VPS_HOST }} "deploy website"
+
+      - name: Check the site responds
+        run: |
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" https://quitesolution.com/) || true
+            echo "attempt $i: HTTP $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 10
+          done
+          echo "quitesolution.com did not return 200 after deploy" >&2
+          exit 1
