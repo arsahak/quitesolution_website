@@ -335,7 +335,7 @@ const Testimonials = () => {
     <section
       id="testimonials"
       aria-labelledby="testimonials-heading"
-      className="overflow-hidden bg-home-paper py-16 sm:py-24 lg:py-28"
+      className="overflow-hidden bg-home-paper section-py"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
         <Reveal>
@@ -363,7 +363,7 @@ const Testimonials = () => {
 
       <div
         ref={marqueeRef}
-        className="relative left-1/2 mt-12 w-screen -translate-x-1/2 space-y-4 sm:mt-16"
+        className="section-gap relative left-1/2 w-screen -translate-x-1/2 space-y-4"
       >
         <TestimonialRow items={firstRow} />
         <TestimonialRow items={secondRow} reverse />

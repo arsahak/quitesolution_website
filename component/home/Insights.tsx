@@ -1,15 +1,12 @@
 "use client";
 
-import {
-  listInsightsAction,
-  type Insight,
-  type InsightCategoryRef,
-} from "@/app/actions/insights";
+import { listInsightsAction } from "@/app/actions/insights";
 import Reveal from "@/component/ui/Reveal";
 import RollLink from "@/component/ui/RollLink";
 import SectionHeader from "@/component/ui/SectionHeader";
 import InsightCard, { type InsightCardData } from "@/component/insights/InsightCard";
-import { formatArticleDate, sampleInsights as sampleArticles } from "@/lib/sampleInsights";
+import { insightToCardData, sampleToCardData } from "@/lib/insightCards";
+import { sampleInsights as sampleArticles } from "@/lib/sampleInsights";
 import { useEffect, useState } from "react";
 import { LuBookOpen, LuRefreshCw } from "react-icons/lu";
 
@@ -22,46 +19,7 @@ const SHOW_SAMPLE_INSIGHTS = true;
 const INSIGHT_LIMIT = 3;
 
 // The in-house sample articles, each with its own page.
-const sampleInsights: InsightCardData[] = sampleArticles.map((article) => ({
-  key: article.slug,
-  href: `/insights/${article.slug}`,
-  title: article.title,
-  description: article.description,
-  category: article.category,
-  date: formatArticleDate(article.date),
-  image: article.image,
-}));
-
-const categoryName = (insight: Insight) => {
-  const category = insight.category?.find(
-    (item): item is InsightCategoryRef => typeof item !== "string",
-  );
-
-  return category?.name || "Engineering";
-};
-
-const formatDate = (value?: string) => {
-  if (!value) return "Recent";
-
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Recent";
-
-  return date.toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-};
-
-const toCardData = (insight: Insight): InsightCardData => ({
-  key: insight._id,
-  href: `/insights/${insight.slug}`,
-  title: insight.title,
-  description: insight.shortDescription,
-  category: categoryName(insight),
-  date: formatDate(insight.createdAt),
-  image: insight.featureImage || undefined,
-});
+const sampleInsights: InsightCardData[] = sampleArticles.map(sampleToCardData);
 
 const columnClass: Record<number, string> = {
   1: "max-w-xl",
@@ -116,7 +74,7 @@ const Insights = () => {
         if (cancelled) return;
 
         if (result.ok && result.data) {
-          setInsights(result.data.insights.map(toCardData));
+          setInsights(result.data.insights.map(insightToCardData));
         } else {
           setError(true);
         }
@@ -137,7 +95,7 @@ const Insights = () => {
     <section
       id="insights"
       aria-labelledby="insights-heading"
-      className="bg-background py-16 sm:py-24 lg:py-28"
+      className="bg-background section-py"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
         <Reveal>
@@ -155,7 +113,7 @@ const Insights = () => {
           />
         </Reveal>
 
-        <div aria-live="polite" aria-busy={loading} className="mt-12 sm:mt-16">
+        <div aria-live="polite" aria-busy={loading} className="section-gap">
           {loading ? (
             <InsightsSkeleton />
           ) : error ? (

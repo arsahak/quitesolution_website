@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import CommunityNewsletter from "@/component/layout/CommunityNewsletter";
 import Footer from "@/component/layout/Footer";
 import Navbar from "@/component/layout/Navbar";
 import { siteConfig } from "@/lib/site";
@@ -109,7 +108,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main-content" className="flex flex-1 flex-col">
           {children}
         </main>
-        <CommunityNewsletter />
         <Footer />
       </body>
     </html>

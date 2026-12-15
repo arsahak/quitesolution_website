@@ -36,6 +36,19 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/*
+ * Standard spacing for page sections, the same on every screen size.
+ * Change it here to change every section.
+ */
+@utility section-py {
+  padding-block: 4rem;
+}
+
+/* Gap between a section heading and the content under it. */
+@utility section-gap {
+  margin-top: 2.5rem;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);

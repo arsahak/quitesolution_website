@@ -1,19 +1,30 @@
 import type { IconType } from "react-icons";
 import {
   LuBrainCircuit,
+  LuBuilding2,
   LuCodeXml,
   LuGlobe,
+  LuHandshake,
+  LuHeadphones,
   LuLayers,
+  LuLifeBuoy,
   LuMegaphone,
+  LuMonitor,
   LuPackageSearch,
   LuPalette,
   LuPenTool,
   LuRocket,
+  LuScanBarcode,
   LuSearch,
+  LuShapes,
+  LuShoppingBag,
   LuSmartphone,
+  LuSparkles,
   LuTruck,
+  LuUserCog,
   LuUsers,
 } from "react-icons/lu";
+import { serviceUrl } from "@/lib/services";
 
 export type NavItem = {
   label: string;
@@ -50,16 +61,18 @@ export type ServiceGroup = {
   items: ServiceItem[];
 };
 
+/** Countries we source products from. */
+export const sourcingCountries = ["China", "South Korea", "Bangladesh"];
+
 export const navigation: NavItem[] = [
-  { label: "About", href: "/#about", id: "about" },
+  { label: "About", href: "/about", id: "about" },
   { label: "Services", href: "/#expertise", id: "expertise", menu: "services" },
   { label: "Products", href: "/#products", id: "products", menu: "products" },
-  { label: "Insights", href: "/#insights", id: "insights" },
+  { label: "Insights", href: "/insights", id: "insights" },
   { label: "Contact", href: "/contact", id: "contact" },
 ];
 
-// Service links point at the services section until each service has its own page.
-const servicesHref = "/#expertise";
+// Each service links to its own page at a top-level slug (see lib/services).
 
 export const serviceGroups: ServiceGroup[] = [
   {
@@ -70,34 +83,40 @@ export const serviceGroups: ServiceGroup[] = [
       {
         title: "Web Design & Development",
         description: "Fast, responsive websites and web apps.",
-        href: servicesHref,
+        href: serviceUrl("web-design-development"),
         featured: true,
         icon: LuGlobe,
       },
       {
         title: "Mobile App Development",
         description: "iOS, Android, Flutter and React Native apps.",
-        href: servicesHref,
+        href: serviceUrl("mobile-app-development"),
         featured: true,
         icon: LuSmartphone,
       },
       {
+        title: "Desktop App Development",
+        description: "Windows, macOS and Linux apps for your business.",
+        href: serviceUrl("desktop-app-development"),
+        icon: LuMonitor,
+      },
+      {
         title: "AI Development",
         description: "LLM apps, RAG chatbots, agents and ML.",
-        href: servicesHref,
+        href: serviceUrl("ai-development"),
         featured: true,
         icon: LuBrainCircuit,
       },
       {
         title: "Software Development",
         description: "Custom software built around your business.",
-        href: servicesHref,
+        href: serviceUrl("software-development"),
         icon: LuCodeXml,
       },
       {
         title: "MVP & SaaS Development",
         description: "Launch an MVP fast, then scale it as SaaS.",
-        href: servicesHref,
+        href: serviceUrl("mvp-saas-development"),
         icon: LuLayers,
       },
     ],
@@ -110,14 +129,20 @@ export const serviceGroups: ServiceGroup[] = [
       {
         title: "Product Design & Development",
         description: "From idea and strategy to a shipped product.",
-        href: servicesHref,
+        href: serviceUrl("product-design-development"),
         icon: LuPenTool,
       },
       {
         title: "UI/UX Design",
         description: "Research, wireframes, prototypes and UI.",
-        href: servicesHref,
+        href: serviceUrl("ui-ux-design"),
         icon: LuPalette,
+      },
+      {
+        title: "Graphic Design",
+        description: "Logos, brand identity, social and print design.",
+        href: serviceUrl("graphic-design"),
+        icon: LuShapes,
       },
     ],
   },
@@ -129,7 +154,7 @@ export const serviceGroups: ServiceGroup[] = [
       {
         title: "Dedicated Teams",
         description: "Outsourced developers and staff augmentation.",
-        href: servicesHref,
+        href: serviceUrl("dedicated-teams"),
         icon: LuUsers,
       },
     ],
@@ -142,19 +167,19 @@ export const serviceGroups: ServiceGroup[] = [
       {
         title: "SaaS Marketing",
         description: "Launch, acquisition and retention for SaaS.",
-        href: servicesHref,
+        href: serviceUrl("saas-marketing"),
         icon: LuRocket,
       },
       {
         title: "SEO",
         description: "Technical SEO, content and ranking growth.",
-        href: servicesHref,
+        href: serviceUrl("seo"),
         icon: LuSearch,
       },
       {
         title: "Digital Marketing",
         description: "Paid ads, social and performance campaigns.",
-        href: servicesHref,
+        href: serviceUrl("digital-marketing"),
         featured: true,
         icon: LuMegaphone,
       },
@@ -167,15 +192,15 @@ export const serviceGroups: ServiceGroup[] = [
     items: [
       {
         title: "Product Sourcing",
-        description: "Find, vet and negotiate with manufacturers.",
-        href: servicesHref,
+        description: "Find, vet and negotiate with manufacturers across Asia.",
+        href: serviceUrl("product-sourcing"),
         featured: true,
         icon: LuPackageSearch,
       },
       {
         title: "Supplier Management",
         description: "Quality checks, logistics and fulfilment.",
-        href: servicesHref,
+        href: serviceUrl("supplier-management"),
         icon: LuTruck,
       },
     ],
@@ -185,9 +210,60 @@ export const serviceGroups: ServiceGroup[] = [
 /** How the groups stack in the desktop mega menu: one array per column. */
 export const megaMenuColumns: string[][] = [["build"], ["design", "teams"], ["grow", "source"]];
 
+// Product links point at the contact page until each product has its own site.
+const productsHref = "/contact";
+
 /**
  * QuiteSolution's own products, shown in the Products menu. While this is
- * empty the menu shows a "coming soon" note. Example entry:
- *   { name: "Product", description: "What it does.", href: "https://…", icon: LuSparkles }
+ * empty the menu shows a "coming soon" note.
  */
-export const products: ProductItem[] = [];
+export const products: ProductItem[] = [
+  {
+    name: "QuiteAI",
+    description: "AI assistants and automation for your business.",
+    href: productsHref,
+    icon: LuSparkles,
+  },
+  {
+    name: "Quiteup",
+    description: "E-commerce platform to launch and run your store.",
+    href: productsHref,
+    icon: LuShoppingBag,
+  },
+  {
+    name: "QuiteTech",
+    description: "Online store for the latest gadgets and tech.",
+    href: productsHref,
+    icon: LuHeadphones,
+  },
+  {
+    name: "QuiteRecovery",
+    description: "Track and manage recoveries in one place.",
+    href: productsHref,
+    icon: LuLifeBuoy,
+  },
+  {
+    name: "QuiteHR",
+    description: "HR, attendance and payroll, all in one system.",
+    href: productsHref,
+    icon: LuUserCog,
+  },
+  {
+    name: "QuitePOS",
+    description: "Point of sale for shops, outlets and restaurants.",
+    href: productsHref,
+    icon: LuScanBarcode,
+  },
+  {
+    name: "QuiteCRM",
+    description: "Manage leads, customers and deals in one place.",
+    href: productsHref,
+    icon: LuHandshake,
+  },
+  {
+    name: "QuiteERP",
+    description: "Run inventory, sales, accounts and operations together.",
+    href: productsHref,
+    icon: LuBuilding2,
+  },
+];

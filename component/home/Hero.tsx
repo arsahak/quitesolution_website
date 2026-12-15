@@ -25,13 +25,13 @@ const services = serviceGroups.flatMap((group) => group.items);
 
 const Hero = () => {
   return (
-    <section className="relative isolate overflow-hidden bg-[#0a0705]">
-      {/* Background: dot grid, glow at the top, a glowing hill rising into the page colour. */}
+    <section className="relative isolate overflow-hidden bg-[#050302]">
+      {/* Background: dot grid, faint glow at the top, a soft glowing hill rising into the page colour. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 [background-image:radial-gradient(rgba(255,255,255,0.09)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_65%_55%_at_50%_30%,#000_25%,transparent_100%)]" />
-        <div className="absolute left-1/2 top-0 h-56 w-[min(44rem,90vw)] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(closest-side,#fff4e6_0%,#ffb066_35%,#f7801f_60%,transparent_100%)] opacity-75 blur-2xl" />
-        <div className="absolute left-1/2 top-[calc(100%-20rem)] h-[60rem] w-[max(115vw,64rem)] -translate-x-1/2 rounded-[50%] bg-[#f5671c] opacity-80 blur-[70px]" />
-        <div className="absolute left-1/2 top-[calc(100%-18rem)] h-[60rem] w-[max(110vw,60rem)] -translate-x-1/2 rounded-[50%] bg-[#ffb066] blur-[40px]" />
+        <div className="absolute inset-0 [background-image:radial-gradient(rgba(255,255,255,0.07)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_65%_55%_at_50%_30%,#000_25%,transparent_100%)]" />
+        <div className="absolute left-1/2 top-0 h-44 w-[min(36rem,80vw)] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(closest-side,#ffe2c4_0%,#f0a35f_35%,#e2620f_60%,transparent_100%)] opacity-35 blur-2xl" />
+        <div className="absolute left-1/2 top-[calc(100%-20rem)] h-[60rem] w-[max(115vw,64rem)] -translate-x-1/2 rounded-[50%] bg-[#e2620f] opacity-50 blur-[80px]" />
+        <div className="absolute left-1/2 top-[calc(100%-18rem)] h-[60rem] w-[max(110vw,60rem)] -translate-x-1/2 rounded-[50%] bg-[#f3c49a] opacity-70 blur-[48px]" />
         <div className="absolute left-1/2 top-[calc(100%-16rem)] h-[60rem] w-[max(108vw,58rem)] -translate-x-1/2 rounded-[50%] bg-home-paper blur-xl" />
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-home-paper" />
       </div>
@@ -59,7 +59,7 @@ const Hero = () => {
                     {headlineIcons.map(({ icon: Icon, className }, index) => (
                       <span
                         key={index}
-                        className={`hero-icon-pop grid aspect-square h-8 place-items-center rounded-full border-2 border-[#0a0705] shadow-[0_0_24px_-4px_rgba(247,128,31,0.6)] transition-transform duration-300 hover:-translate-y-1 sm:h-11 sm:border-4 md:h-[52px] ${className}`}
+                        className={`hero-icon-pop grid aspect-square h-8 place-items-center rounded-full border-2 border-[#050302] shadow-[0_0_24px_-4px_rgba(247,128,31,0.4)] transition-transform duration-300 hover:-translate-y-1 sm:h-11 sm:border-4 md:h-[52px] ${className}`}
                         style={{ animationDelay: `${500 + index * 400}ms` }}
                       >
                         <Icon className="size-1/2" />
@@ -92,13 +92,13 @@ const Hero = () => {
           >
             <Link
               href="/contact"
-              className="roll-trigger inline-flex h-13 w-full items-center justify-center rounded-full bg-white px-9 text-sm font-bold uppercase tracking-[3px] text-ink shadow-[0_0_48px_-10px_rgba(251,184,54,0.75)] transition-[background-color,box-shadow] duration-300 hover:bg-brand-amber hover:shadow-[0_0_64px_-6px_rgba(251,184,54,0.9)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0705] sm:h-16 sm:w-auto sm:text-base"
+              className="roll-trigger inline-flex h-13 w-full items-center justify-center rounded-full bg-white px-9 text-sm font-bold uppercase tracking-[3px] text-ink shadow-[0_0_48px_-10px_rgba(251,184,54,0.5)] transition-[background-color,box-shadow] duration-300 hover:bg-brand-amber hover:shadow-[0_0_64px_-6px_rgba(251,184,54,0.65)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-[#050302] sm:h-16 sm:w-auto sm:text-base"
             >
               <RollText text="Start a project" />
             </Link>
             <Link
               href="/#expertise"
-              className="roll-trigger inline-flex h-13 w-full items-center justify-center rounded-full border-2 border-white/25 bg-white/10 px-9 text-sm font-bold uppercase tracking-[3px] text-white backdrop-blur-md transition-colors hover:border-brand-amber/70 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0705] sm:h-16 sm:w-auto sm:text-base"
+              className="roll-trigger inline-flex h-13 w-full items-center justify-center rounded-full border-2 border-white/25 bg-white/10 px-9 text-sm font-bold uppercase tracking-[3px] text-white backdrop-blur-md transition-colors hover:border-brand-amber/70 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-[#050302] sm:h-16 sm:w-auto sm:text-base"
             >
               <RollText text="Our services" />
             </Link>

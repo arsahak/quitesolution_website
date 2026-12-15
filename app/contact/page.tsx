@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import ContactHero from "@/component/contact/ContactHero";
+import ContactMap from "@/component/contact/ContactMap";
 import LetsTalk from "@/component/home/ Letstalk";
 
 export const metadata: Metadata = {
@@ -11,7 +13,13 @@ export const metadata: Metadata = {
 };
 
 const page = () => {
-  return <LetsTalk />;
+  return (
+    <div className="bg-white">
+      <ContactHero />
+      <LetsTalk />
+      <ContactMap />
+    </div>
+  );
 };
 
 export default page;

@@ -5,26 +5,23 @@ import type { FormEvent } from "react";
 import { useEffect, useState } from "react";
 import {
   LuArrowUpRight,
-  LuCalendarClock,
   LuCheck,
   LuGlobe,
   LuLoaderCircle,
-  LuMail,
   LuMessageCircle,
   LuX,
 } from "react-icons/lu";
-import { FaWhatsapp } from "react-icons/fa6";
 import { Eyebrow } from "@/component/ui/SectionHeader";
-import { siteConfig } from "@/lib/site";
-
-const CONTACT_EMAIL = siteConfig.email;
-const CONTACT_PHONE_DISPLAY = siteConfig.phoneDisplay;
-const WHATSAPP_HREF = `https://wa.me/${siteConfig.phone.replace(/[^\d]/g, "")}`;
 
 const availabilityPoints = [
-  { icon: LuGlobe, label: "Based in Dhaka (GMT+6), working with clients worldwide" },
-  { icon: LuCalendarClock, label: "A clear proposal and plan after our first call" },
+  { icon: LuGlobe, label: "Available 24/7 for clients worldwide" },
   { icon: LuMessageCircle, label: "One point of contact and regular progress updates" },
+];
+
+const steps = [
+  { title: "Send your brief", text: "Tell us your idea, goal and timeline using the form." },
+  { title: "Discovery call", text: "We talk through the details and answer your questions." },
+  { title: "Proposal & plan", text: "You get a clear scope, timeline and cost to decide on." },
 ];
 
 const projectTypes = [
@@ -95,99 +92,63 @@ const LetsTalk = () => {
 
   return (
     <section
-      id="contact"
       aria-labelledby="contact-heading"
-      className="relative overflow-hidden bg-[linear-gradient(135deg,#fbb836_0%,#f7801f_48%,#f0601a_100%)] pb-16 pt-32 text-ink sm:pb-24 sm:pt-40 lg:pb-28 lg:pt-44"
+      className="section-py relative bg-white text-ink"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-20 [background-image:linear-gradient(rgba(17,13,7,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(17,13,7,0.14)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(to_bottom,black,transparent_80%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-40 -top-40 size-[32rem] rounded-full border-[6rem] border-white/[0.14]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 right-[8%] size-64 rounded-full bg-white/25 blur-3xl"
-      />
-
-      <div className="relative mx-auto grid w-full max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16 lg:px-10">
+      <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16 lg:px-10">
         <div className="flex flex-col lg:py-4">
           <div className="mb-6">
-            <Eyebrow tone="brand">Contact us</Eyebrow>
+            <Eyebrow>How it works</Eyebrow>
           </div>
           <h2
             id="contact-heading"
-            className="max-w-xl text-[40px] font-medium leading-[1.08] tracking-[-0.035em] sm:text-[52px] lg:text-[60px]"
+            className="max-w-xl text-[34px] font-medium leading-[1.1] tracking-[-0.035em] sm:text-[44px] lg:text-[52px]"
           >
-            Have an idea?
-            <span className="block text-white">Let&apos;s build it.</span>
+            From first message to a <span className="text-brand-ink">clear plan.</span>
           </h2>
-          <p className="mt-5 max-w-lg text-base leading-7 text-ink/75 sm:mt-7 sm:text-lg sm:leading-8">
-            Tell us what you are planning, improving, or still figuring out.
-            We&apos;ll help turn the idea into a clear and practical next step.
+          <p className="mt-5 max-w-lg text-base leading-7 text-ink/70 sm:text-lg sm:leading-8">
+            Share as much or as little as you know. We&apos;ll ask the right questions and
+            shape it into something you can act on.
           </p>
 
-          <ul className="mt-6 flex flex-col gap-2.5 sm:mt-8">
+          <ol className="mt-8 flex flex-col gap-3">
+            {steps.map((step, index) => (
+              <li
+                key={step.title}
+                className="flex gap-4 rounded-[20px] border border-black/[0.07] bg-[#faf9f6] p-4 sm:p-5"
+              >
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-ink font-mono text-xs font-semibold text-brand-amber">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[15px] font-semibold text-ink">{step.title}</span>
+                  <span className="mt-1 block text-sm leading-6 text-ink/65">{step.text}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+
+          <ul className="mt-6 flex flex-col gap-2.5 lg:mt-auto lg:pt-8">
             {availabilityPoints.map((point) => {
               const Icon = point.icon;
 
               return (
                 <li
                   key={point.label}
-                  className="flex items-center gap-3 text-sm font-medium text-ink/80"
+                  className="flex items-center gap-3 text-sm font-medium text-ink/75"
                 >
-                  <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-ink text-brand-amber">
-                    <Icon aria-hidden="true" className="size-4" />
-                  </span>
+                  <Icon aria-hidden="true" className="size-4 shrink-0 text-brand-ink" />
                   {point.label}
                 </li>
               );
             })}
           </ul>
-
-          <div className="mt-8 grid gap-3 sm:mt-10 sm:grid-cols-2 lg:mt-auto lg:grid-cols-1">
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="group flex min-w-0 items-center gap-3 rounded-[20px] border border-ink/10 bg-white/40 p-3.5 transition-colors hover:bg-white/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-            >
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-ink text-brand-amber">
-                <LuMail aria-hidden="true" className="size-4" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/60">
-                  Email directly
-                </span>
-                <span className="mt-1 block truncate text-sm font-medium text-ink">
-                  {CONTACT_EMAIL}
-                </span>
-              </span>
-            </a>
-
-            <a
-              href={WHATSAPP_HREF}
-              target="_blank"
-              rel="noreferrer"
-              className="group flex min-w-0 items-center gap-3 rounded-[20px] border border-ink/10 bg-white/40 p-3.5 transition-colors hover:bg-white/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-            >
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-ink text-brand-amber">
-                <FaWhatsapp aria-hidden="true" className="size-4" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/60">
-                  WhatsApp
-                </span>
-                <span className="mt-1 block truncate text-sm font-medium text-ink">
-                  {CONTACT_PHONE_DISPLAY}
-                </span>
-              </span>
-            </a>
-          </div>
-
         </div>
 
-        <div className="rounded-[2rem] border border-white/20 bg-[#fffefa] p-5 text-ink shadow-[0_35px_90px_-40px_rgba(17,13,7,0.7)] sm:p-8 lg:p-10">
+        <div
+          id="brief"
+          className="scroll-mt-28 rounded-[2rem] border border-black/[0.08] bg-white p-5 text-ink shadow-[0_30px_80px_-40px_rgba(17,13,7,0.25)] sm:p-8 lg:p-10"
+        >
           <div className="flex items-start justify-between gap-6 border-b border-black/10 pb-6">
             <div>
               <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-ink">

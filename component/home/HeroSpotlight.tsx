@@ -47,7 +47,7 @@ const HeroSpotlight = () => {
       className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500"
       style={{
         background:
-          "radial-gradient(560px circle at var(--x, 50%) var(--y, 30%), rgba(247, 128, 31, 0.16), transparent 45%)",
+          "radial-gradient(560px circle at var(--x, 50%) var(--y, 30%), rgba(247, 128, 31, 0.1), transparent 45%)",
       }}
     />
   );

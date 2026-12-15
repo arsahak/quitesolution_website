@@ -13,10 +13,12 @@ import {
 
 // Products has no page yet, so it shows as plain text until it gets an href.
 const companyLinks: { label: string; href?: string }[] = [
-  { label: "About", href: "/#about" },
+  { label: "About", href: "/about" },
   { label: "Products" },
-  { label: "Insights", href: "/#insights" },
+  { label: "Insights", href: "/insights" },
   { label: "Contact", href: "/contact" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms & Conditions", href: "/terms-and-conditions" },
 ];
 
 const services = serviceGroups

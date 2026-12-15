@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { listPortfoliosAction } from "@/app/actions/portfolio";
 import { listInsightsAction } from "@/app/actions/insights";
 import { sampleInsights } from "@/lib/sampleInsights";
+import { servicePages, serviceUrl } from "@/lib/services";
 import { siteConfig } from "@/lib/site";
 
 const SITE_URL = siteConfig.url;
@@ -38,11 +39,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1,
     },
     {
+      url: `${SITE_URL}/about`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${SITE_URL}/work`,
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    ...servicePages.map((service) => ({
+      url: `${SITE_URL}${serviceUrl(service.slug)}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
     {
       url: `${SITE_URL}/insights`,
       lastModified: new Date(),
@@ -54,6 +67,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: "yearly",
       priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/privacy-policy`,
+      lastModified: new Date("2026-12-15"),
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: `${SITE_URL}/terms-and-conditions`,
+      lastModified: new Date("2026-12-15"),
+      changeFrequency: "yearly",
+      priority: 0.3,
     },
     ...sampleInsights.map((article) => ({
       url: `${SITE_URL}/insights/${article.slug}`,

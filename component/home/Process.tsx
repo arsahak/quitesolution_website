@@ -127,7 +127,7 @@ const Process = () => {
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="relative isolate overflow-hidden bg-background py-16 text-ink sm:py-24 lg:py-28"
+      className="relative isolate overflow-hidden bg-background section-py text-ink"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -right-40 top-10 size-[32rem] rounded-full bg-brand/10 blur-[120px]" />
@@ -149,7 +149,7 @@ const Process = () => {
           />
         </Reveal>
 
-        <ol className="mt-12 grid gap-4 sm:mt-16 lg:grid-cols-3">
+        <ol className="section-gap grid gap-4 lg:grid-cols-3">
           {phases.map((phase, phaseIndex) => {
             const highlighted = phaseIndex === 1;
 

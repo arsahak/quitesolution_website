@@ -5,6 +5,7 @@ import Expertise from "@/component/home/Expertise";
 import Faq from "@/component/home/Faq";
 import Hero from "@/component/home/Hero";
 import Insights from "@/component/home/Insights";
+import Newsletter from "@/component/home/Newsletter";
 import Process from "@/component/home/Process";
 
 export const metadata: Metadata = {
@@ -23,6 +24,7 @@ const page = () => {
       <Achievements />
       <Insights />
       <Faq />
+      <Newsletter />
     </div>
   );
 };

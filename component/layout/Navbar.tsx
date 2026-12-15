@@ -15,6 +15,7 @@ import logoLight from "@/public/assets/company-logo/quitesolition-logo-white.svg
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { servicePages, serviceUrl } from "@/lib/services";
 import {
   useEffect,
   useId,
@@ -30,13 +31,17 @@ import { LuArrowUpRight, LuChevronDown, LuSparkles } from "react-icons/lu";
 const SCROLL_THRESHOLD = 50;
 
 // Pages whose first section runs under the floating header and pads itself.
-const fullBleedPages = ["/", "/contact"];
+const fullBleedPages = ["/", "/contact", "/about", "/insights"];
 
 // Pages that start with a bright section, where the transparent header would be hard to read.
-const pillPages = ["/contact"];
+const pillPages = ["/contact", "/about", "/insights"];
+
+// Service pages live at top-level slugs and all start with a dark hero.
+const servicePaths = servicePages.map((service) => serviceUrl(service.slug));
 
 // Pages outside the home page that map to a nav item.
 const routeSections: [prefix: string, id: string][] = [
+  ["/about", "about"],
   ["/insights", "insights"],
   ["/contact", "contact"],
 ];
@@ -143,14 +148,17 @@ const Navbar = () => {
   const productsOpen = openMenu === "products";
 
   // The header is a dark pill once scrolled, and always on pages with a bright top section.
-  const isPill = scrolled || pillPages.includes(pathname);
+  const isServicePage = servicePaths.includes(pathname);
+  const isPill = scrolled || isServicePage || pillPages.includes(pathname);
 
   // Light text over the dark home hero, and inside the dark pill.
   const onDark = isHome || isPill;
 
   const currentSection = isHome
     ? activeSection
-    : (routeSections.find(([prefix]) => pathname.startsWith(prefix))?.[1] ?? "");
+    : isServicePage
+      ? "expertise"
+      : (routeSections.find(([prefix]) => pathname.startsWith(prefix))?.[1] ?? "");
 
   const closeAll = () => {
     window.clearTimeout(hoverTimer.current);
@@ -413,7 +421,9 @@ const Navbar = () => {
                           <div
                             id={productsPanelId}
                             inert={!productsOpen}
-                            className={`absolute left-1/2 top-full w-[22rem] -translate-x-1/2 pt-3 transition-[opacity,transform,visibility] duration-200 ease-out ${
+                            className={`absolute left-1/2 top-full ${
+                              products.length > 3 ? "w-[40rem]" : "w-[22rem]"
+                            } -translate-x-1/2 pt-3 transition-[opacity,transform,visibility] duration-200 ease-out ${
                               productsOpen
                                 ? "visible translate-y-0 opacity-100"
                                 : "pointer-events-none invisible -translate-y-2 opacity-0"
@@ -425,7 +435,7 @@ const Navbar = () => {
                               }`}
                             >
                               {products.length > 0 ? (
-                                <ul>
+                                <ul className={products.length > 3 ? "grid grid-cols-2" : undefined}>
                                   {products.map((product) => {
                                     const external = product.href.startsWith("http");
 
@@ -823,7 +833,7 @@ const Navbar = () => {
       </div>
 
       {/* The header floats, so pages that don't start with a full-bleed section need room below it. */}
-      {!fullBleedPages.includes(pathname) && <div aria-hidden="true" className="h-24 sm:h-28" />}
+      {!fullBleedPages.includes(pathname) && !isServicePage && <div aria-hidden="true" className="h-24 sm:h-28" />}
     </header>
   );
 };

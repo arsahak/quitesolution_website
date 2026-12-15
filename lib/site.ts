@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: "QuiteSolution",
   tagline: "We build what's next",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.quitesolution.com").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://quitesolution.com").replace(/\/$/, ""),
   title: "QuiteSolution — Software, AI & Product Development Studio",
   description:
     "QuiteSolution is a software studio that designs, builds, and scales SaaS platforms, AI & RAG-powered products, and web and mobile apps — from first idea to production.",
@@ -27,12 +27,13 @@ export const siteConfig = {
     country: "Bangladesh",
     countryCode: "BD",
   },
-  email: "arsahakbd@gmail.com",
-  phone: "+8801792843207",
-  phoneDisplay: "+880 1792-843207",
+  email: "info@quitesolution.com",
+  // Also the WhatsApp number.
+  phone: "+8801327212000",
+  phoneDisplay: "+880 1327 212000",
   socials: {
-    linkedin: "https://www.linkedin.com/in/arsahak",
-    facebook: "https://facebook.com/arsahak",
-    instagram: "https://instagram.com/arsahak",
+    linkedin: "https://www.linkedin.com/company/quitesolution",
+    facebook: "https://www.facebook.com/quitesolution",
+    instagram: "https://www.instagram.com/quitesolution",
   },
 };

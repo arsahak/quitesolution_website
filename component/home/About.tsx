@@ -38,7 +38,7 @@ const About = () => {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="bg-home-paper py-16 sm:py-24 lg:py-28"
+      className="bg-home-paper section-py"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
         <Reveal>
@@ -52,11 +52,11 @@ const About = () => {
               </>
             }
             description="QuiteSolution is a Dhaka-based team of designers, engineers and marketers. We help startups and growing businesses turn ideas into products people use — and then help those products find their market."
-            action={<RollLink href="/contact" text="Start a project" />}
+            action={<RollLink href="/about" text="Explore more" />}
           />
         </Reveal>
 
-        <ul className="mt-12 grid gap-4 sm:mt-16 md:grid-cols-3">
+        <ul className="section-gap grid gap-4 md:grid-cols-3">
           {highlights.map(({ title, detail, icon: Icon }, index) => (
             <Reveal as="li" key={title} delay={index * 100}>
               <div className={`${cardClass} flex flex-col gap-8 p-6 sm:p-8`}>
