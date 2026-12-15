@@ -64,7 +64,7 @@ const Faq = () => {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="bg-home-paper section-py"
+      className="bg-home-paper section-pt sm:pb-16"
     >
       <script
         type="application/ld+json"
@@ -75,7 +75,7 @@ const Faq = () => {
 
       <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:px-10">
         <Reveal className="lg:sticky lg:top-32 lg:self-start">
-          <div className="flex flex-col items-start gap-5">
+          <div className="flex flex-col items-center gap-5 text-center sm:items-start sm:text-left">
             <Eyebrow>FAQ</Eyebrow>
             <h2
               id="faq-heading"

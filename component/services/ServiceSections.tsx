@@ -213,7 +213,7 @@ export const ServiceFaq = ({ service }: { service: ServicePage }) => {
       />
       <div className={`${container} grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16`}>
         <Reveal className="lg:sticky lg:top-32 lg:self-start">
-          <div className="flex flex-col items-start gap-5">
+          <div className="flex flex-col items-center gap-5 text-center sm:items-start sm:text-left">
             <Eyebrow>FAQ</Eyebrow>
             <h2
               id="service-faq-heading"

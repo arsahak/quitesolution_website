@@ -144,6 +144,15 @@ const Navbar = () => {
   };
   const mobilePanelId = useId();
 
+  // Mobile menu rows fade and slide in one after another as the panel opens,
+  // and all fade out together when it closes.
+  const mobileReveal = (index: number) => ({
+    className: `transition-[opacity,translate] ease-out motion-reduce:transition-none ${
+      mobileOpen ? "translate-y-0 opacity-100 duration-400" : "-translate-y-1.5 opacity-0 duration-150"
+    }`,
+    style: { transitionDelay: mobileOpen ? `${80 + index * 45}ms` : "0ms" },
+  });
+
   const servicesOpen = openMenu === "services";
   const productsOpen = openMenu === "products";
 
@@ -674,14 +683,14 @@ const Navbar = () => {
           <div
             id={mobilePanelId}
             inert={!mobileOpen}
-            className={`absolute right-0 top-full mt-3 max-h-[calc(100dvh-7rem)] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain rounded-[24px] border border-black/5 bg-white p-6 shadow-[0_48px_48px_rgba(25,19,10,0.12)] transition-all duration-200 dark:border-white/10 dark:bg-[#17120b] lg:hidden ${
+            className={`absolute right-0 top-full mt-3 max-h-[calc(100dvh-7rem)] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain rounded-[24px] border border-black/5 bg-white p-6 shadow-[0_48px_48px_rgba(25,19,10,0.12)] origin-top-right transition-[opacity,translate,scale,visibility] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none dark:border-white/10 dark:bg-[#17120b] lg:hidden ${
               mobileOpen
-                ? "visible translate-y-0 opacity-100"
-                : "pointer-events-none invisible -translate-y-2 opacity-0"
+                ? "visible translate-y-0 scale-100 opacity-100 duration-400"
+                : "pointer-events-none invisible -translate-y-3 scale-95 opacity-0 duration-250"
             }`}
           >
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
-              {navigation.map((item) => {
+              {navigation.map((item, index) => {
                 const isActive = currentSection === item.id;
                 const rowClass = `flex w-full items-center justify-between rounded-xl py-2.5 text-left text-lg font-medium transition-colors hover:text-brand-ink ${focusRing} ${
                   isActive ? "text-brand-ink" : "text-ink dark:text-white"
@@ -692,7 +701,7 @@ const Navbar = () => {
                   const isExpanded = mobileSubmenu === menu;
 
                   return (
-                    <div key={item.label}>
+                    <div key={item.label} {...mobileReveal(index)}>
                       <button
                         type="button"
                         aria-expanded={isExpanded}
@@ -787,45 +796,50 @@ const Navbar = () => {
                 }
 
                 return (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    aria-current={isActive ? "location" : undefined}
-                    onClick={() => {
-                      setActiveSection(item.id);
-                      closeAll();
-                    }}
-                    className={rowClass}
-                  >
-                    {item.label}
-                  </Link>
+                  <div key={item.label} {...mobileReveal(index)}>
+                    <Link
+                      href={item.href}
+                      aria-current={isActive ? "location" : undefined}
+                      onClick={() => {
+                        setActiveSection(item.id);
+                        closeAll();
+                      }}
+                      className={rowClass}
+                    >
+                      {item.label}
+                    </Link>
+                  </div>
                 );
               })}
             </nav>
 
-            <Link
-              href="/contact"
-              onClick={closeAll}
-              className="roll-trigger mt-5 flex h-12 items-center justify-center rounded-full bg-brand font-mono text-xs font-bold uppercase tracking-[3px] text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
-            >
-              <RollText text="Start a project" />
-            </Link>
+            <div {...mobileReveal(navigation.length)}>
+              <Link
+                href="/contact"
+                onClick={closeAll}
+                className="roll-trigger mt-5 flex h-12 items-center justify-center rounded-full bg-brand font-mono text-xs font-bold uppercase tracking-[3px] text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+              >
+                <RollText text="Start a project" />
+              </Link>
+            </div>
 
-            <div className="mt-5 flex items-center justify-between border-t border-black/8 pt-5 dark:border-white/10">
-              <p className="text-sm font-medium text-[#8a877e]">Follow us</p>
-              <div className="flex items-center gap-4">
-                {socials.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${siteConfig.name} on ${social.label}`}
-                    className={`group/social rounded-sm text-[#56534d] transition-colors hover:text-brand-ink dark:text-white/70 ${focusRing}`}
-                  >
-                    <SwapIcon icon={social.icon} group="social" direction="up" className="size-[18px]" />
-                  </a>
-                ))}
+            <div {...mobileReveal(navigation.length + 1)}>
+              <div className="mt-5 flex items-center justify-between border-t border-black/8 pt-5 dark:border-white/10">
+                <p className="text-sm font-medium text-[#8a877e]">Follow us</p>
+                <div className="flex items-center gap-4">
+                  {socials.map((social) => (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${siteConfig.name} on ${social.label}`}
+                      className={`group/social rounded-sm text-[#56534d] transition-colors hover:text-brand-ink dark:text-white/70 ${focusRing}`}
+                    >
+                      <SwapIcon icon={social.icon} group="social" direction="up" className="size-[18px]" />
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

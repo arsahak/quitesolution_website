@@ -40,7 +40,7 @@ const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber";
 
 const columnHeading =
-  "mb-6 text-xs font-semibold uppercase tracking-[0.18em] text-brand-amber";
+  "mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-brand-amber sm:mb-6";
 
 const footerLink = `group relative inline-flex items-center rounded-sm text-[15px] font-medium text-white/85 transition-colors hover:text-brand-amber ${focusRing}`;
 
@@ -53,9 +53,10 @@ const Footer = () => {
           <div className="absolute inset-0 [background-image:radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:linear-gradient(to_bottom,#000,transparent_55%)]" />
         </div>
 
-        <div className="mx-auto w-full max-w-7xl px-6 pt-16 sm:px-10 sm:pt-20 lg:pt-24">
+        <div className="mx-auto w-full max-w-7xl px-6 pt-12 sm:px-10 sm:pt-20 lg:pt-24">
           {/* Columns */}
-          <div className="grid gap-12 pb-16 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.95fr_0.7fr_1.3fr] lg:gap-10">
+          {/* One centred column on phones; left-aligned columns from tablet up. */}
+          <div className="grid gap-5 pb-5 text-center sm:grid-cols-2 sm:gap-12 sm:pb-16 sm:text-left lg:grid-cols-[1.25fr_0.95fr_0.7fr_1.3fr] lg:gap-10">
             <div>
               <Link
                 href="/"
@@ -64,13 +65,13 @@ const Footer = () => {
               >
                 <Image src={logoLight} alt={siteConfig.name} className="h-11 w-auto" />
               </Link>
-              <p className="mt-6 max-w-sm text-[15px] leading-7 text-white/75">
+              <p className="mx-auto mt-4 max-w-sm text-[15px] leading-7 text-white/75 sm:mx-0 sm:mt-6">
                 One team for product design, web and mobile apps, AI and custom
                 software — plus the SEO, digital marketing and product sourcing
                 that help them grow.
               </p>
 
-              <ul className="mt-7 flex gap-2.5">
+              <ul className="mt-5 flex justify-center gap-2.5 sm:mt-7 sm:justify-start">
                 {socialLinks.map(({ label, href, icon: Icon }) => (
                   <li key={label}>
                     <a
@@ -92,7 +93,7 @@ const Footer = () => {
 
             <nav aria-label="Services">
               <p className={columnHeading}>Services</p>
-              <ul className="grid gap-3">
+              <ul className="grid gap-2.5 sm:gap-3">
                 {services.map((service) => (
                   <li key={service.title}>
                     <Link href={service.href} className={footerLink}>
@@ -121,7 +122,7 @@ const Footer = () => {
 
             <nav aria-label="Company">
               <p className={columnHeading}>Company</p>
-              <ul className="grid gap-3">
+              <ul className="grid gap-2.5 sm:gap-3">
                 {companyLinks.map((item) => (
                   <li key={item.label}>
                     {item.href ? (
@@ -150,11 +151,11 @@ const Footer = () => {
                   rel="noopener noreferrer"
                   className={`group block rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition-colors duration-300 hover:border-brand/50 hover:bg-white/[0.06] ${focusRing}`}
                 >
-                  <span className="flex items-start gap-3">
+                  <span className="flex flex-col items-center gap-3 sm:flex-row sm:items-start">
                     <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[linear-gradient(150deg,#fbb836_0%,#f7801f_55%,#f5671c_100%)] text-ink">
                       <LuMapPin aria-hidden="true" className="size-4" />
                     </span>
-                    <span className="flex flex-col gap-0.5 text-[15px] leading-6">
+                    <span className="flex flex-col items-center gap-0.5 text-[15px] leading-6 sm:items-start">
                       <span className="font-semibold text-white">{address.street}</span>
                       <span className="text-white/75">{address.area}</span>
                       <span className="text-white/75">
@@ -162,7 +163,7 @@ const Footer = () => {
                       </span>
                     </span>
                   </span>
-                  <span className="mt-4 flex items-center gap-1.5 border-t border-white/10 pt-4 text-xs font-semibold uppercase tracking-[0.14em] text-brand-amber">
+                  <span className="mt-4 flex items-center justify-center gap-1.5 border-t border-white/10 pt-4 text-xs font-semibold uppercase tracking-[0.14em] text-brand-amber sm:justify-start">
                     Open in Google Maps
                     <LuArrowUpRight
                       aria-hidden="true"
@@ -176,7 +177,7 @@ const Footer = () => {
           </div>
 
           {/* Bottom bar */}
-          <div className="flex flex-col items-center gap-5 border-t border-white/10 py-7 text-center text-sm font-medium text-white/65 sm:flex-row sm:justify-between sm:text-left">
+          <div className="flex flex-col items-center gap-4 border-t border-white/10 py-6 sm:gap-5 sm:py-7 text-center text-sm font-medium text-white/65 sm:flex-row sm:justify-between sm:text-left">
             <p>
               © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
             </p>

@@ -26,6 +26,7 @@ export const Eyebrow = ({
 
 /**
  * Eyebrow and heading on the left; optional description and action on the right.
+ * On phones everything stacks and is centred.
  */
 const SectionHeader = ({
   id,
@@ -42,8 +43,8 @@ const SectionHeader = ({
   action?: ReactNode;
   tone?: "light" | "dark";
 }) => (
-  <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-    <div className="flex max-w-3xl flex-col items-start gap-5">
+  <div className="flex flex-col items-center gap-8 text-center sm:items-stretch sm:text-left lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+    <div className="flex max-w-3xl flex-col items-center gap-5 sm:items-start">
       <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
       <h2
         id={id}
@@ -56,7 +57,7 @@ const SectionHeader = ({
     </div>
 
     {(description || action) && (
-      <div className="flex max-w-md flex-col items-start gap-6 lg:pb-1.5">
+      <div className="flex max-w-md flex-col items-center gap-6 sm:items-start lg:pb-1.5">
         {description && (
           <p
             className={`text-base leading-7 ${

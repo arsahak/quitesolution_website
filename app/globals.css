@@ -37,11 +37,22 @@
 }
 
 /*
- * Standard spacing for page sections, the same on every screen size.
- * Change it here to change every section.
+ * Standard spacing for page sections: 40px on phones, 64px from the sm
+ * breakpoint up. Change it here to change every section.
  */
 @utility section-py {
-  padding-block: 4rem;
+  padding-block: 2.5rem;
+  @media (width >= 40rem) {
+    padding-block: 4rem;
+  }
+}
+
+/* Top padding only, for a section followed by one with the same background. */
+@utility section-pt {
+  padding-top: 2.5rem;
+  @media (width >= 40rem) {
+    padding-top: 4rem;
+  }
 }
 
 /* Gap between a section heading and the content under it. */

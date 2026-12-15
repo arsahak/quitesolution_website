@@ -15,7 +15,7 @@ const scattered: { label: string; icon: IconType }[] = [
 const AboutStory = () => {
   return (
     <section aria-labelledby="about-story-heading" className="bg-home-paper section-py">
-      <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-10">
+      <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-10">
         <Reveal className="flex flex-col gap-6">
           <SectionHeader
             id="about-story-heading"
@@ -27,7 +27,7 @@ const AboutStory = () => {
               </>
             }
           />
-          <div className="flex max-w-xl flex-col gap-4 text-base leading-7 text-[#5d5b54]">
+          <div className="mx-auto flex max-w-xl flex-col gap-4 text-center text-base leading-7 text-[#5d5b54] sm:mx-0 sm:text-left">
             <p>
               Most businesses end up juggling a designer, a development shop, a marketing agency
               and a sourcing agent — each with its own timeline, its own invoices and its own idea

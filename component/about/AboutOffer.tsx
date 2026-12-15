@@ -44,7 +44,7 @@ const AboutOffer = () => {
         <ServiceBento />
 
         {products.length > 0 && (
-          <div className="mt-12">
+          <div className="mt-10 sm:mt-12">
             <Reveal>
               <h3 className="text-2xl font-medium tracking-[-0.025em] text-white sm:text-3xl">
                 Our products

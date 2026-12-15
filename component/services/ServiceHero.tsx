@@ -18,7 +18,7 @@ const ServiceHero = ({ service }: { service: ServicePage }) => {
         <div className="absolute left-1/2 top-[calc(100%-5rem)] h-[60rem] w-[max(115vw,64rem)] -translate-x-1/2 rounded-[50%] bg-[#e2620f] opacity-50 blur-[80px]" />
         <div className="absolute left-1/2 top-[calc(100%-3.5rem)] h-[60rem] w-[max(110vw,60rem)] -translate-x-1/2 rounded-[50%] bg-[#f3c49a] opacity-70 blur-[48px]" />
         <div className="absolute left-1/2 top-[calc(100%-2rem)] h-[60rem] w-[max(108vw,58rem)] -translate-x-1/2 rounded-[50%] bg-home-paper blur-xl" />
-        <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-b from-transparent to-home-paper" />
+        <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-b from-transparent to-home-paper to-[calc(100%-4px)]" />
       </div>
 
       <div className="mx-auto flex w-full max-w-5xl flex-col items-center px-5 text-center sm:px-8">
