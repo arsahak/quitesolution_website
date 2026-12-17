@@ -3,6 +3,7 @@ import aminAhashanIslahiPhoto from "@/public/assets/team/amin-ahashan-islahi.jpg
 import afsanaBinteRahmanPhoto from "@/public/assets/team/afsana-binte-rahman.webp";
 import abuKawsarPhoto from "@/public/assets/team/abu-kawsar.webp";
 import atiurRahmanPhoto from "@/public/assets/team/atiur-rahman.webp";
+import shamsImranPhoto from "@/public/assets/team/shams-imran.webp";
 import type { StaticImageData } from "next/image";
 
 export type TeamMember = {
@@ -12,7 +13,7 @@ export type TeamMember = {
   tag?: string;
   bio: string;
   /**
-   * Portrait photo, imported from /public/assets/team, named after the member (e.g. `@/public/assets/team/shams-molla.jpg`).
+   * Portrait photo, imported from /public/assets/team, named after the member (e.g. `@/public/assets/team/shams-imran.webp`).
    * Best as a 4:5 portrait, at least 800×1000, face in the upper half. Members without a photo show an avatar.
    */
   photo?: StaticImageData;
@@ -57,10 +58,11 @@ export const team: TeamMember[] = [
     bio: "Turns ideas into clear, friendly interfaces people enjoy using.",
   },
   {
-    name: "Shams Molla",
+    name: "Shams Imran",
     role: "Marketing Executive",
     tag: "Marketing",
     bio: "Plans the campaigns that help our clients' products find their market.",
+    photo: shamsImranPhoto,
   },
   {
     name: "Afsana Binte Rahman",
