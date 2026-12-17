@@ -1,5 +1,6 @@
 import arSahakPhoto from "@/public/assets/team/ar-sahak.jpg";
 import aminAhashanIslahiPhoto from "@/public/assets/team/amin-ahashan-islahi.jpg";
+import afsanaBinteRahmanPhoto from "@/public/assets/team/afsana-binte-rahman.webp";
 import abuKawsarPhoto from "@/public/assets/team/abu-kawsar.webp";
 import atiurRahmanPhoto from "@/public/assets/team/atiur-rahman.webp";
 import type { StaticImageData } from "next/image";
@@ -66,17 +67,18 @@ export const team: TeamMember[] = [
     role: "Data Analyst",
     tag: "Data",
     bio: "Researches e-commerce markets and product listings, and turns what she finds into content and catalogues that sell.",
-  },
-  {
-    name: "Annisha Tawsin",
-    role: "Human Resources",
-    tag: "HR",
-    bio: "Looks after our people, hiring and culture, so the team can do its best work.",
+    photo: afsanaBinteRahmanPhoto,
   },
   {
     name: "Sohel Rana",
     role: "Online Operations Executive",
     tag: "Operations",
     bio: "Keeps our online accounts, tools and payments in order, so the team always knows where everything is.",
+  },
+  {
+    name: "Annisha Tawsin",
+    role: "Human Resources",
+    tag: "HR",
+    bio: "Looks after our people, hiring and culture, so the team can do its best work.",
   },
 ];
