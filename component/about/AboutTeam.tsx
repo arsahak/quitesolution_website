@@ -1,58 +1,55 @@
 import Reveal from "@/component/ui/Reveal";
 import SectionHeader from "@/component/ui/SectionHeader";
-import { initials, team, type TeamMember } from "@/lib/team";
+import { team, type TeamMember } from "@/lib/team";
 import Image from "next/image";
 import { FaLinkedinIn } from "react-icons/fa";
 
-const brandGradient = "bg-[linear-gradient(150deg,#fbb836_0%,#f7801f_55%,#f5671c_100%)]";
-
-const Avatar = ({ member, large = false }: { member: TeamMember; large?: boolean }) =>
-  member.photo ? (
-    <Image
-      src={member.photo}
-      alt={`Portrait of ${member.name}`}
-      sizes="64px"
-      className={`${large ? "size-16" : "size-14"} shrink-0 rounded-2xl object-cover`}
+/**
+ * Shown until a member has a photo: a head-and-shoulders avatar on white, framed like the photos
+ * (head top at 9%, head about half the card) so it sits evenly beside them.
+ */
+const AvatarPlaceholder = () => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 400 500"
+    preserveAspectRatio="xMidYMin slice"
+    className="absolute inset-0 -z-20 size-full transition-transform duration-700 group-hover:scale-[1.04]"
+  >
+    <path
+      fill="#e4ded5"
+      d="M-40 500 C-40 404 46 356 140 342 C158 339 168 328 170 312 L170 262 L230 262 L230 312 C232 328 242 339 260 342 C354 356 440 404 440 500 Z"
     />
-  ) : (
-    <span
-      aria-hidden="true"
-      className={`grid ${large ? "size-16 text-xl" : "size-14 text-lg"} shrink-0 place-items-center rounded-2xl ${brandGradient} font-semibold tracking-[-0.02em] text-ink shadow-[0_14px_30px_-12px_rgba(247,128,31,0.8)] transition-transform duration-300 group-hover:-rotate-6`}
-    >
-      {initials(member.name)}
-    </span>
-  );
+    <ellipse cx="200" cy="162" rx="98" ry="112" fill="#e4ded5" />
+  </svg>
+);
 
-/** The founder: a tall photo card with name and role over the picture. */
-const FeaturedCard = ({ member }: { member: TeamMember }) => (
-  <article className="group relative isolate flex h-full min-h-[30rem] flex-col justify-end overflow-hidden rounded-[32px] bg-[#0a0705] p-6 text-white shadow-[0_40px_80px_-44px_rgba(17,13,7,0.7)] sm:p-8">
+/** One portrait card per member: photo, with tag, name, role and bio over a dark fade. */
+const MemberCard = ({ member, priority = false }: { member: TeamMember; priority?: boolean }) => (
+  <article className="group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-[28px] bg-[#0a0705] p-6 text-white shadow-[0_40px_80px_-48px_rgba(17,13,7,0.7)] sm:p-7">
+    {/* White backdrop, matching the white studio photos; seen behind cut-out photos and avatars. */}
+    <span aria-hidden="true" className="absolute inset-0 -z-30 bg-white" />
     {member.photo ? (
       <Image
         src={member.photo}
         alt={`Portrait of ${member.name}`}
         fill
-        sizes="(min-width: 1024px) 40vw, 100vw"
-        className="-z-20 object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+        priority={priority}
+        sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+        className="-z-20 object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
       />
     ) : (
-      <span
-        aria-hidden="true"
-        className={`absolute inset-0 -z-20 grid place-items-center ${brandGradient} text-[8rem] font-semibold text-ink/80`}
-      >
-        {initials(member.name)}
-      </span>
+      <AvatarPlaceholder />
     )}
     <span
       aria-hidden="true"
-      className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0a0705] via-[#0a0705]/55 to-transparent"
+      className="absolute inset-x-0 bottom-0 -z-10 h-3/4 bg-gradient-to-t from-[#0a0705] via-[#0a0705]/70 to-transparent"
     />
 
-    <span className={`w-fit rounded-full ${brandGradient} px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-ink`}>
+    <span
+      className="absolute left-6 top-6 rounded-full bg-[#0a0705]/75 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-md sm:left-7 sm:top-7"
+    >
       {member.tag ?? member.role}
     </span>
-    <h3 className="mt-4 text-3xl font-medium tracking-[-0.03em] sm:text-4xl">{member.name}</h3>
-    <p className="mt-1 text-[15px] font-medium text-brand-amber">{member.role}</p>
-    <p className="mt-4 max-w-md text-[15px] leading-7 text-white/75">{member.bio}</p>
 
     {member.linkedin && (
       <a
@@ -60,92 +57,48 @@ const FeaturedCard = ({ member }: { member: TeamMember }) => (
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`${member.name} on LinkedIn`}
-        className="mt-6 inline-flex size-11 items-center justify-center rounded-full border border-white/25 bg-white/10 backdrop-blur-md transition-colors hover:border-brand-amber hover:bg-brand hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+        className="absolute right-6 top-6 inline-flex size-10 items-center justify-center rounded-full border border-white/15 bg-[#0a0705]/75 backdrop-blur-md transition-colors hover:border-brand-amber hover:bg-brand hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:right-7 sm:top-7"
       >
         <FaLinkedinIn aria-hidden="true" className="size-4" />
       </a>
     )}
+
+    <h3 className="text-2xl font-medium tracking-[-0.03em] sm:text-[26px]">{member.name}</h3>
+    <p className="mt-1 text-sm font-medium text-brand-amber">{member.role}</p>
+    <p className="mt-3 line-clamp-3 min-h-18 text-[15px] leading-6 text-white/70">{member.bio}</p>
   </article>
 );
 
-const MemberCard = ({ member, wide = false }: { member: TeamMember; wide?: boolean }) => (
-  <article
-    className={`group relative flex h-full overflow-hidden rounded-[24px] border border-black/[0.08] bg-white p-6 transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-[0_24px_50px_-28px_rgba(17,13,7,0.35)] ${
-      wide ? "flex-col gap-5 sm:flex-row sm:items-center sm:gap-6 sm:p-7" : "flex-col gap-5"
-    }`}
+const AboutTeam = () => (
+  <section
+    id="team"
+    aria-labelledby="about-team-heading"
+    className="scroll-mt-28 bg-background section-py"
   >
-    <span
-      aria-hidden="true"
-      className="pointer-events-none absolute -right-10 -top-10 size-32 rounded-full bg-brand/0 blur-2xl transition-colors duration-500 group-hover:bg-brand/20"
-    />
-    <div className="flex items-start justify-between gap-4">
-      <Avatar member={member} large={wide} />
-      {!wide && (
-        <span className="rounded-full bg-home-tint px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-ink">
-          {member.tag ?? member.role}
-        </span>
-      )}
+    <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
+      <Reveal>
+        <SectionHeader
+          id="about-team-heading"
+          eyebrow="Our team"
+          title={
+            <>
+              The people behind the work —{" "}
+              <span className="text-[#9a978e]">one team, every skill you need.</span>
+            </>
+          }
+          description="Strategy, engineering, design, marketing and operations, working together on your product every week."
+        />
+      </Reveal>
+
+      <ul className="section-gap grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+        {team.map((member, index) => (
+          <Reveal as="li" key={member.name} delay={(index % 3) * 100}>
+            <MemberCard member={member} priority={index === 0} />
+          </Reveal>
+        ))}
+      </ul>
     </div>
-    <div className="min-w-0 flex-1">
-      {wide && (
-        <span className="mb-2 inline-block rounded-full bg-home-tint px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-ink">
-          {member.tag ?? member.role}
-        </span>
-      )}
-      <h3 className="text-xl font-medium tracking-[-0.02em] text-ink">{member.name}</h3>
-      <p className="mt-0.5 text-sm font-medium text-brand-ink">{member.role}</p>
-      <p className="mt-3 text-[15px] leading-6 text-[#5d5b54]">{member.bio}</p>
-    </div>
-  </article>
+  </section>
 );
-
-const AboutTeam = () => {
-  const [lead, second, ...rest] = team;
-
-  return (
-    <section
-      id="team"
-      aria-labelledby="about-team-heading"
-      className="scroll-mt-28 bg-background section-py"
-    >
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
-        <Reveal>
-          <SectionHeader
-            id="about-team-heading"
-            eyebrow="Our team"
-            title={
-              <>
-                The people behind the work —{" "}
-                <span className="text-[#9a978e]">one team, every skill you need.</span>
-              </>
-            }
-            description="Strategy, engineering, design, marketing and operations, working together on your product every week."
-          />
-        </Reveal>
-
-        <div className="section-gap grid gap-4 lg:grid-cols-12">
-          {lead && (
-            <Reveal className="lg:col-span-5">
-              <FeaturedCard member={lead} />
-            </Reveal>
-          )}
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-            {second && (
-              <Reveal className="sm:col-span-2" delay={100}>
-                <MemberCard member={second} wide />
-              </Reveal>
-            )}
-            {rest.map((member, index) => (
-              <Reveal key={member.name} delay={150 + index * 80}>
-                <MemberCard member={member} />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
 
 export default AboutTeam;

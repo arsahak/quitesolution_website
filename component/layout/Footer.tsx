@@ -120,7 +120,7 @@ const Footer = () => {
               </ul>
             </nav>
 
-            <nav aria-label="Company">
+            <nav aria-label="Company" className="mt-5 sm:mt-0">
               <p className={columnHeading}>Company</p>
               <ul className="grid gap-2.5 sm:gap-3">
                 {companyLinks.map((item) => (

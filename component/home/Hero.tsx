@@ -25,20 +25,20 @@ const services = serviceGroups.flatMap((group) => group.items);
 
 const Hero = () => {
   return (
-    <section className="relative isolate overflow-hidden bg-[#050302]">
+    <section className="relative isolate z-10 overflow-hidden bg-[#050302]">
       {/* Background: dot grid, faint glow at the top, a soft glowing hill rising into the page colour.
           The hill is placed from the bottom edge, so it moves with the padding under the marquee. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 [background-image:radial-gradient(rgba(255,255,255,0.07)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_65%_55%_at_50%_30%,#000_25%,transparent_100%)]" />
         <div className="absolute left-1/2 top-0 h-44 w-[min(36rem,80vw)] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(closest-side,#ffe2c4_0%,#f0a35f_35%,#e2620f_60%,transparent_100%)] opacity-35 blur-2xl" />
-        <div className="absolute left-1/2 top-[calc(100%-12.5rem)] h-[60rem] sm:top-[calc(100%-17rem)] w-[max(115vw,64rem)] -translate-x-1/2 rounded-[50%] bg-[#e2620f] opacity-50 blur-[80px]" />
-        <div className="absolute left-1/2 top-[calc(100%-10.5rem)] h-[60rem] sm:top-[calc(100%-15rem)] w-[max(110vw,60rem)] -translate-x-1/2 rounded-[50%] bg-[#f3c49a] opacity-70 blur-[48px]" />
-        <div className="absolute left-1/2 top-[calc(100%-8.5rem)] h-[60rem] sm:top-[calc(100%-13rem)] w-[max(108vw,58rem)] -translate-x-1/2 rounded-[50%] bg-home-paper blur-xl" />
+        <div className="absolute left-1/2 top-[calc(100%-12.5rem)] h-[60rem] sm:top-[calc(100%-21rem)] w-[max(115vw,64rem)] sm:w-[max(128vw,64rem)] -translate-x-1/2 rounded-[50%] bg-[#e2620f] opacity-50 blur-[80px]" />
+        <div className="absolute left-1/2 top-[calc(100%-10.5rem)] h-[60rem] sm:top-[calc(100%-19rem)] w-[max(110vw,60rem)] sm:w-[max(124vw,60rem)] -translate-x-1/2 rounded-[50%] bg-[#f3c49a] opacity-70 blur-[48px]" />
+        <div className="absolute left-1/2 top-[calc(100%-8.5rem)] h-[60rem] sm:top-[calc(100%-17rem)] w-[max(108vw,58rem)] sm:w-[max(120vw,58rem)] -translate-x-1/2 rounded-[50%] bg-home-paper blur-xl" />
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-home-paper to-[calc(100%-4px)]" />
       </div>
       <HeroSpotlight />
 
-      <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-16 px-5 pb-2 pt-32 sm:gap-44 sm:px-8 sm:pb-4 sm:pt-40 md:pt-44 lg:px-10">
+      <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-16 px-5 pb-2 pt-32 sm:gap-44 sm:px-8 sm:pb-20 sm:pt-40 md:pt-44 lg:px-10">
         <div className="mx-auto flex max-w-5xl flex-col items-center gap-9 text-center sm:gap-12">
           <div className="flex flex-col items-center gap-6 md:gap-8">
             <h1

@@ -158,7 +158,9 @@ const Navbar = () => {
 
   // The header is a dark pill once scrolled, and always on pages with a bright top section.
   const isServicePage = servicePaths.includes(pathname);
-  const isPill = scrolled || isServicePage || pillPages.includes(pathname);
+  // Single insight pages open with their own dark hero, like the Insights page.
+  const isInsightArticle = pathname.startsWith("/insights/");
+  const isPill = scrolled || isServicePage || isInsightArticle || pillPages.includes(pathname);
 
   // Light text over the dark home hero, and inside the dark pill.
   const onDark = isHome || isPill;
@@ -847,7 +849,7 @@ const Navbar = () => {
       </div>
 
       {/* The header floats, so pages that don't start with a full-bleed section need room below it. */}
-      {!fullBleedPages.includes(pathname) && !isServicePage && <div aria-hidden="true" className="h-24 sm:h-28" />}
+      {!fullBleedPages.includes(pathname) && !isServicePage && !isInsightArticle && <div aria-hidden="true" className="h-24 sm:h-28" />}
     </header>
   );
 };

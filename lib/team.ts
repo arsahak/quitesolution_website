@@ -1,4 +1,7 @@
-import arSahakPhoto from "@/public/ar-sahak-about.jpg";
+import arSahakPhoto from "@/public/assets/team/ar-sahak.jpg";
+import aminAhashanIslahiPhoto from "@/public/assets/team/amin-ahashan-islahi.jpg";
+import abuKawsarPhoto from "@/public/assets/team/abu-kawsar.webp";
+import atiurRahmanPhoto from "@/public/assets/team/atiur-rahman.webp";
 import type { StaticImageData } from "next/image";
 
 export type TeamMember = {
@@ -7,12 +10,15 @@ export type TeamMember = {
   /** Short role label for the chip, e.g. "CEO". Defaults to the role. */
   tag?: string;
   bio: string;
-  /** Members without a photo show their initials. */
+  /**
+   * Portrait photo, imported from /public/assets/team, named after the member (e.g. `@/public/assets/team/shams-molla.jpg`).
+   * Best as a 4:5 portrait, at least 800×1000, face in the upper half. Members without a photo show an avatar.
+   */
   photo?: StaticImageData;
   linkedin?: string;
 };
 
-/** The QuiteSolution team, shown on the About page. The first member is featured. */
+/** The QuiteSolution team, shown on the About page in this order. */
 export const team: TeamMember[] = [
   {
     name: "AR Sahak",
@@ -23,16 +29,25 @@ export const team: TeamMember[] = [
     linkedin: "https://www.linkedin.com/in/arsahak",
   },
   {
-    name: "Sianur Islahi",
+    name: "Amin Ahashan Islahi",
     role: "Chief Operating Officer",
     tag: "COO",
     bio: "Keeps projects, people and processes running smoothly, so every release lands on time and on budget.",
+    photo: aminAhashanIslahiPhoto,
   },
   {
-    name: "Ariful Rahaman",
+    name: "Abu Kawsar",
+    role: "Product Engineer",
+    tag: "Product",
+    bio: "Shapes features from idea to release, balancing what users need with what the team can build well.",
+    photo: abuKawsarPhoto,
+  },
+  {
+    name: "Atiur Rahman",
     role: "Software Engineer",
     tag: "Engineering",
     bio: "Builds fast, reliable web apps and the systems behind them.",
+    photo: atiurRahmanPhoto,
   },
   {
     name: "Salauddin Sopon",
@@ -47,17 +62,21 @@ export const team: TeamMember[] = [
     bio: "Plans the campaigns that help our clients' products find their market.",
   },
   {
+    name: "Afsana Binte Rahman",
+    role: "Data Analyst",
+    tag: "Data",
+    bio: "Researches e-commerce markets and product listings, and turns what she finds into content and catalogues that sell.",
+  },
+  {
     name: "Annisha Tawsin",
     role: "Human Resources",
     tag: "HR",
     bio: "Looks after our people, hiring and culture, so the team can do its best work.",
   },
+  {
+    name: "Sohel Rana",
+    role: "Online Operations Executive",
+    tag: "Operations",
+    bio: "Keeps our online accounts, tools and payments in order, so the team always knows where everything is.",
+  },
 ];
-
-export const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase())
-    .join("");

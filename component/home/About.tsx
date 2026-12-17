@@ -38,7 +38,7 @@ const About = () => {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="bg-home-paper section-py"
+      className="relative z-0 bg-home-paper section-py"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
         <Reveal>

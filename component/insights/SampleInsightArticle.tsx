@@ -1,3 +1,4 @@
+import InsightArticleHero from "@/component/insights/InsightArticleHero";
 import InsightCard from "@/component/insights/InsightCard";
 import Reveal from "@/component/ui/Reveal";
 import RollLink from "@/component/ui/RollLink";
@@ -8,10 +9,8 @@ import {
   type ArticleBlock,
   type SampleInsight,
 } from "@/lib/sampleInsights";
-import companyIcon from "@/public/assets/company-logo/company-icon.png";
 import Image from "next/image";
-import Link from "next/link";
-import { LuArrowLeft, LuCheck, LuClock, LuLightbulb } from "react-icons/lu";
+import { LuCheck, LuClock, LuLightbulb } from "react-icons/lu";
 
 const headingId = (text: string) =>
   text
@@ -107,46 +106,26 @@ const SampleInsightArticle = ({ insight }: { insight: SampleInsight }) => {
 
   return (
     <article className="bg-background pb-16 sm:pb-24">
-      {/* Header */}
-      <header className="mx-auto w-full max-w-7xl px-5 pt-6 sm:px-8 sm:pt-10 lg:px-10">
-        <Link
-          href="/insights"
-          className="group inline-flex items-center gap-2 rounded-full text-[15px] font-medium text-[#5d5b54] transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-        >
-          <LuArrowLeft
-            aria-hidden="true"
-            className="size-4 transition-transform duration-300 group-hover:-translate-x-1"
-          />
-          All insights
-        </Link>
-
-        <div className="mt-8 max-w-4xl">
-          <Eyebrow>{insight.category}</Eyebrow>
-          <h1 className="mt-6 text-balance text-[34px] font-medium leading-[1.15] tracking-[-0.03em] text-ink sm:text-5xl lg:text-[56px]">
-            {insight.title}
-          </h1>
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-[#5d5b54] sm:text-xl">
-            {insight.description}
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-[15px] text-[#5d5b54]">
-            <span className="inline-flex items-center gap-3">
-              <span className="grid size-10 place-items-center rounded-full bg-ink">
-                <Image src={companyIcon} alt="" sizes="22px" className="size-[22px]" />
-              </span>
-              <span className="font-semibold text-ink">QuiteSolution Team</span>
-            </span>
-            <span aria-hidden="true" className="hidden h-4 w-px bg-black/15 sm:block" />
+      <InsightArticleHero
+        category={insight.category}
+        title={insight.title}
+        meta={
+          <>
             <time dateTime={insight.date}>{formatArticleDate(insight.date)}</time>
-            <span aria-hidden="true" className="hidden h-4 w-px bg-black/15 sm:block" />
+            <span aria-hidden="true" className="h-4 w-px bg-white/20" />
             <span className="inline-flex items-center gap-1.5">
-              <LuClock aria-hidden="true" className="size-4 text-brand-ink" />
+              <LuClock aria-hidden="true" className="size-4 text-brand-amber" />
               {insight.readTime}
             </span>
-          </div>
-        </div>
+          </>
+        }
+      />
 
-        <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[28px] bg-home-tint sm:mt-12">
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
+        <p className="mx-auto mb-8 max-w-3xl text-center text-lg leading-8 text-[#5d5b54] sm:text-xl">
+          {insight.description}
+        </p>
+        <div className="relative aspect-[16/9] overflow-hidden rounded-[28px] bg-home-tint">
           <Image
             src={insight.image}
             alt=""
@@ -156,7 +135,7 @@ const SampleInsightArticle = ({ insight }: { insight: SampleInsight }) => {
             className="object-cover"
           />
         </div>
-      </header>
+      </div>
 
       {/* Body */}
       <div className="mx-auto mt-12 grid w-full max-w-7xl gap-12 px-5 sm:mt-16 sm:px-8 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-16 lg:px-10">

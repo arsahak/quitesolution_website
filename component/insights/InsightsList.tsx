@@ -39,7 +39,7 @@ const FeaturedGuides = () => {
   return (
     <section aria-labelledby="featured-heading">
       <Reveal>
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-end sm:justify-between sm:text-left">
           <div>
             <Eyebrow>Featured</Eyebrow>
             <h2

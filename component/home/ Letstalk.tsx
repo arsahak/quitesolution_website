@@ -97,16 +97,16 @@ const LetsTalk = () => {
     >
       <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16 lg:px-10">
         <div className="flex flex-col lg:py-4">
-          <div className="mb-6">
+          <div className="mb-6 text-center sm:text-left">
             <Eyebrow>How it works</Eyebrow>
           </div>
           <h2
             id="contact-heading"
-            className="max-w-xl text-[34px] font-medium leading-[1.1] tracking-[-0.035em] sm:text-[44px] lg:text-[52px]"
+            className="mx-auto max-w-xl text-center text-[34px] font-medium leading-[1.1] tracking-[-0.035em] sm:text-[44px] lg:text-[52px] sm:mx-0 sm:text-left"
           >
             From first message to a <span className="text-brand-ink">clear plan.</span>
           </h2>
-          <p className="mt-5 max-w-lg text-base leading-7 text-ink/70 sm:text-lg sm:leading-8">
+          <p className="mx-auto mt-5 max-w-lg text-center text-base leading-7 text-ink/70 sm:text-lg sm:mx-0 sm:text-left sm:leading-8">
             Share as much or as little as you know. We&apos;ll ask the right questions and
             shape it into something you can act on.
           </p>
