@@ -3,6 +3,7 @@ import aminAhashanIslahiPhoto from "@/public/assets/team/amin-ahashan-islahi.jpg
 import afsanaBinteRahmanPhoto from "@/public/assets/team/afsana-binte-rahman.webp";
 import abuKawsarPhoto from "@/public/assets/team/abu-kawsar.webp";
 import atiurRahmanPhoto from "@/public/assets/team/atiur-rahman.webp";
+import salhauddinSoponPhoto from "@/public/assets/team/salhauddin-sopon.webp";
 import shamsImranPhoto from "@/public/assets/team/shams-imran.webp";
 import sohelRanaPhoto from "@/public/assets/team/sohel-rana.webp";
 import type { StaticImageData } from "next/image";
@@ -53,10 +54,11 @@ export const team: TeamMember[] = [
     photo: atiurRahmanPhoto,
   },
   {
-    name: "Salauddin Sopon",
+    name: "Salhauddin Sopon",
     role: "UI/UX Designer",
     tag: "Design",
     bio: "Turns ideas into clear, friendly interfaces people enjoy using.",
+    photo: salhauddinSoponPhoto,
   },
   {
     name: "Shams Imran",
