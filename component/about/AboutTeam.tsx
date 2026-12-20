@@ -69,6 +69,54 @@ const MemberCard = ({ member, priority = false }: { member: TeamMember; priority
   </article>
 );
 
+/** Circle and figure colours for the avatars in the closing line, light to dark. */
+const moreAvatars = [
+  { circle: "#ffffff", figure: "#e4ded5" },
+  { circle: "#fde3c8", figure: "#f3b787" },
+  { circle: "#fbb836", figure: "#fde2a4" },
+  { circle: "#f7801f", figure: "#fcc799" },
+];
+
+/** Closes the grid: the cards show part of the team, not everyone. */
+const ManyMore = () => (
+  <div className="mt-10 flex items-center gap-6 sm:mt-14 lg:gap-10">
+    <span
+      aria-hidden="true"
+      className="hidden h-px flex-1 bg-gradient-to-r from-transparent to-foreground/20 md:block"
+    />
+    <div className="mx-auto flex flex-col items-center gap-4 text-center sm:flex-row sm:gap-6 sm:text-left">
+      <div aria-hidden="true" className="flex shrink-0 -space-x-4">
+        {moreAvatars.map(({ circle, figure }) => (
+          <svg
+            key={circle}
+            viewBox="0 0 56 56"
+            className="size-14 rounded-full ring-4 ring-background"
+          >
+            <rect width="56" height="56" fill={circle} />
+            <circle cx="28" cy="22" r="9" fill={figure} />
+            <path d="M8 56c0-13 8-20 20-20s20 7 20 20Z" fill={figure} />
+          </svg>
+        ))}
+      </div>
+      <div>
+        <p className="text-[30px] font-medium leading-tight tracking-[-0.035em] text-foreground sm:text-4xl">
+          And many more
+          <span aria-hidden="true" className="text-brand">
+            ++
+          </span>
+        </p>
+        <p className="mt-1.5 text-balance text-[15px] leading-6 text-foreground/65">
+          These are just some of the people behind your project.
+        </p>
+      </div>
+    </div>
+    <span
+      aria-hidden="true"
+      className="hidden h-px flex-1 bg-gradient-to-l from-transparent to-foreground/20 md:block"
+    />
+  </div>
+);
+
 const AboutTeam = () => (
   <section
     id="team"
@@ -97,6 +145,10 @@ const AboutTeam = () => (
           </Reveal>
         ))}
       </ul>
+
+      <Reveal>
+        <ManyMore />
+      </Reveal>
     </div>
   </section>
 );
