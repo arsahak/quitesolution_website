@@ -4,6 +4,7 @@ import afsanaBinteRahmanPhoto from "@/public/assets/team/afsana-binte-rahman.web
 import abuKawsarPhoto from "@/public/assets/team/abu-kawsar.webp";
 import atiurRahmanPhoto from "@/public/assets/team/atiur-rahman.webp";
 import shamsImranPhoto from "@/public/assets/team/shams-imran.webp";
+import sohelRanaPhoto from "@/public/assets/team/sohel-rana.webp";
 import type { StaticImageData } from "next/image";
 
 export type TeamMember = {
@@ -76,6 +77,7 @@ export const team: TeamMember[] = [
     role: "Online Operations Executive",
     tag: "Operations",
     bio: "Keeps our online accounts, tools and payments in order, so the team always knows where everything is.",
+    photo: sohelRanaPhoto,
   },
   {
     name: "Annisha Tawsin",
