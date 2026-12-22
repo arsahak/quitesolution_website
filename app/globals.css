@@ -355,3 +355,48 @@ html {
     animation: none;
   }
 }
+
+/*
+ * E-Pad (/e-pad): the letterhead sheet. --epad-head and --epad-foot are the
+ * heights of its header and footer.
+ */
+.epad-sheet {
+  --epad-head: 32mm;
+  --epad-foot: 26mm;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+/*
+ * Printing E-Pad prints the sheet alone, on one A4 page with no browser
+ * margins. The sheet is laid out exactly as on screen (header, text, footer in
+ * normal flow), so every browser prints the header and footer.
+ */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  html:has(.epad-sheet) body > :not(main) {
+    display: none !important;
+  }
+
+  html:has(.epad-sheet),
+  html:has(.epad-sheet) body {
+    background: #fff !important;
+  }
+
+  .epad-zoom {
+    zoom: 1 !important;
+  }
+
+  .epad-sheet {
+    height: 297mm;
+    min-height: 0;
+    overflow: hidden;
+    break-inside: avoid;
+    break-after: avoid;
+  }
+}
+
