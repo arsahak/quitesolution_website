@@ -27,6 +27,15 @@ export const siteConfig = {
     country: "Bangladesh",
     countryCode: "BD",
   },
+  // Placeholder until the Beijing office's real address is confirmed: shown in the footer only.
+  chinaAddress: {
+    street: "Jianguomen Outer Street",
+    area: "Chaoyang District",
+    city: "Beijing",
+    postalCode: "100020",
+    country: "China",
+    countryCode: "CN",
+  },
   email: "info@quitesolution.com",
   // Also the WhatsApp number.
   phone: "+8801327212000",

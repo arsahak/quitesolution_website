@@ -31,16 +31,32 @@ const socialLinks: { label: string; href: string; icon: IconType }[] = [
   { label: "LinkedIn", href: siteConfig.socials.linkedin, icon: FaLinkedinIn },
 ];
 
-const { address } = siteConfig;
-// The country stays in the map search for accuracy; it is not shown on the card.
-const fullAddress = `${address.street}, ${address.area}, ${address.locality}, ${address.city} ${address.postalCode}, ${address.country}`;
-const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`;
+const mapsHref = (query: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+
+// The country stays in the map search for accuracy; it is not shown on the cards.
+const { address, chinaAddress } = siteConfig;
+const offices = [
+  {
+    heading: "Bangladesh office",
+    lines: [address.street, address.area, `${address.locality}, ${address.city} ${address.postalCode}`],
+    mapQuery: `${address.street}, ${address.area}, ${address.locality}, ${address.city} ${address.postalCode}, ${address.country}`,
+  },
+  {
+    heading: "China office",
+    lines: [chinaAddress.street, chinaAddress.area, `${chinaAddress.city} ${chinaAddress.postalCode}`],
+    mapQuery: `${chinaAddress.street}, ${chinaAddress.area}, ${chinaAddress.city} ${chinaAddress.postalCode}, ${chinaAddress.country}`,
+  },
+];
 
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber";
 
 const columnHeading =
   "mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-brand-amber sm:mb-6";
+
+// Like columnHeading, with less space above the compact office cards.
+const officeHeading = "mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand-amber";
 
 const footerLink = `group relative inline-flex items-center rounded-sm text-[15px] font-medium text-white/85 transition-colors hover:text-brand-amber ${focusRing}`;
 
@@ -141,38 +157,39 @@ const Footer = () => {
               </ul>
             </nav>
 
-            <div className="sm:col-span-2 lg:col-span-1">
-              <p className={columnHeading}>Bangladesh office</p>
+            <div className="grid gap-6 sm:col-span-2 sm:grid-cols-2 lg:col-span-1 lg:grid-cols-1 lg:gap-5">
+              {offices.map((office) => (
+                <div key={office.heading}>
+                  <p className={officeHeading}>{office.heading}</p>
 
-              <address className="not-italic">
-                <a
-                  href={mapsHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`group block rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition-colors duration-300 hover:border-brand/50 hover:bg-white/[0.06] ${focusRing}`}
-                >
-                  <span className="flex flex-col items-center gap-3 sm:flex-row sm:items-start">
-                    <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[linear-gradient(150deg,#fbb836_0%,#f7801f_55%,#f5671c_100%)] text-ink">
-                      <LuMapPin aria-hidden="true" className="size-4" />
-                    </span>
-                    <span className="flex flex-col items-center gap-0.5 text-[15px] leading-6 sm:items-start">
-                      <span className="font-semibold text-white">{address.street}</span>
-                      <span className="text-white/75">{address.area}</span>
-                      <span className="text-white/75">
-                        {address.locality}, {address.city} {address.postalCode}
+                  <address className="not-italic">
+                    <a
+                      href={mapsHref(office.mapQuery)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`group relative flex flex-col items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-12 py-3.5 sm:pl-4 transition-colors duration-300 hover:border-brand/50 hover:bg-white/[0.06] sm:flex-row sm:items-start sm:gap-3 ${focusRing}`}
+                    >
+                      <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[linear-gradient(150deg,#fbb836_0%,#f7801f_55%,#f5671c_100%)] text-ink">
+                        <LuMapPin aria-hidden="true" className="size-3.5" />
                       </span>
-                    </span>
-                  </span>
-                  <span className="mt-4 flex items-center justify-center gap-1.5 border-t border-white/10 pt-4 text-xs font-semibold uppercase tracking-[0.14em] text-brand-amber sm:justify-start">
-                    Open in Google Maps
-                    <LuArrowUpRight
-                      aria-hidden="true"
-                      className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                    />
-                  </span>
-                </a>
-
-              </address>
+                      <span className="flex flex-col items-center text-sm leading-5 sm:items-start">
+                        {office.lines.map((line, index) => (
+                          <span key={line} className={index === 0 ? "font-semibold text-white" : "text-white/70"}>
+                            {line}
+                          </span>
+                        ))}
+                      </span>
+                      <span className="sr-only">Open in Google Maps (opens in a new tab)</span>
+                      <span
+                        aria-hidden="true"
+                        className="absolute right-3 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full border border-white/15 text-brand-amber transition-colors duration-300 group-hover:border-brand group-hover:bg-brand group-hover:text-ink"
+                      >
+                        <LuArrowUpRight className="size-3.5" />
+                      </span>
+                    </a>
+                  </address>
+                </div>
+              ))}
             </div>
           </div>
 
