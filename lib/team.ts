@@ -3,6 +3,7 @@ import aminAhashanIslahiPhoto from "@/public/assets/team/amin-ahashan-islahi.jpg
 import afsanaBinteRahmanPhoto from "@/public/assets/team/afsana-binte-rahman.webp";
 import abuKawsarPhoto from "@/public/assets/team/abu-kawsar.webp";
 import atiurRahmanPhoto from "@/public/assets/team/atiur-rahman.webp";
+import mdAlamgirIslamPhoto from "@/public/assets/team/md-alamgir-islam.webp";
 import salhauddinSoponPhoto from "@/public/assets/team/salhauddin-sopon.webp";
 import shamsImranPhoto from "@/public/assets/team/shams-imran.webp";
 import sohelRanaPhoto from "@/public/assets/team/sohel-rana.webp";
@@ -31,6 +32,14 @@ export const team: TeamMember[] = [
     bio: "Sets the direction for QuiteSolution and works closely with every client, from the first call to launch and beyond.",
     photo: arSahakPhoto,
     linkedin: "https://www.linkedin.com/in/arsahak",
+  },
+  {
+    name: "Md Alamgir Islam",
+    role: "Overseas Business Development Manager",
+    tag: "Business Development",
+    bio: "Builds relationships with clients and partners abroad, and brings new overseas projects to the team.",
+    photo: mdAlamgirIslamPhoto,
+    linkedin: "https://www.linkedin.com/in/md-alamgir-islam-b8b4252b4",
   },
   {
     name: "Amin Ahashan Islahi",

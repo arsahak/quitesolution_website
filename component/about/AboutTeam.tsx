@@ -77,43 +77,39 @@ const moreAvatars = [
   { circle: "#f7801f", figure: "#fcc799" },
 ];
 
-/** Closes the grid: the cards show part of the team, not everyone. */
+/**
+ * The grid's last cell, beside the last member: the cards show part of the team, not everyone.
+ * It spans the columns the members leave empty in the last row (a full row when none are left).
+ */
+const smSpan = team.length % 2 === 0 ? "sm:col-span-2" : "sm:col-span-1";
+const lgSpan = ["lg:col-span-3", "lg:col-span-2", "lg:col-span-1"][team.length % 3];
+
 const ManyMore = () => (
-  <div className="mt-10 flex items-center gap-6 sm:mt-14 lg:gap-10">
-    <span
-      aria-hidden="true"
-      className="hidden h-px flex-1 bg-gradient-to-r from-transparent to-foreground/20 md:block"
-    />
-    <div className="mx-auto flex flex-col items-center gap-4 text-center sm:flex-row sm:gap-6 sm:text-left">
-      <div aria-hidden="true" className="flex shrink-0 -space-x-4">
-        {moreAvatars.map(({ circle, figure }) => (
-          <svg
-            key={circle}
-            viewBox="0 0 56 56"
-            className="size-14 rounded-full ring-4 ring-background"
-          >
-            <rect width="56" height="56" fill={circle} />
-            <circle cx="28" cy="22" r="9" fill={figure} />
-            <path d="M8 56c0-13 8-20 20-20s20 7 20 20Z" fill={figure} />
-          </svg>
-        ))}
-      </div>
-      <div>
-        <p className="text-[30px] font-medium leading-tight tracking-[-0.035em] text-foreground sm:text-4xl">
-          And many more
-          <span aria-hidden="true" className="text-brand">
-            ++
-          </span>
-        </p>
-        <p className="mt-1.5 text-balance text-[15px] leading-6 text-foreground/65">
-          These are just some of the people behind your project.
-        </p>
-      </div>
+  <div className="flex h-full min-h-56 flex-col items-center justify-center gap-4 rounded-[28px] border border-foreground/10 bg-foreground/[0.03] p-8 text-center sm:p-10 lg:flex-row lg:gap-6 lg:text-left">
+    <div aria-hidden="true" className="flex shrink-0 -space-x-4">
+      {moreAvatars.map(({ circle, figure }) => (
+        <svg
+          key={circle}
+          viewBox="0 0 56 56"
+          className="size-14 rounded-full ring-4 ring-background"
+        >
+          <rect width="56" height="56" fill={circle} />
+          <circle cx="28" cy="22" r="9" fill={figure} />
+          <path d="M8 56c0-13 8-20 20-20s20 7 20 20Z" fill={figure} />
+        </svg>
+      ))}
     </div>
-    <span
-      aria-hidden="true"
-      className="hidden h-px flex-1 bg-gradient-to-l from-transparent to-foreground/20 md:block"
-    />
+    <div>
+      <p className="text-[30px] font-medium leading-tight tracking-[-0.035em] text-foreground sm:text-4xl">
+        And many more
+        <span aria-hidden="true" className="text-brand">
+          ++
+        </span>
+      </p>
+      <p className="mt-1.5 text-balance text-[15px] leading-6 text-foreground/65">
+        These are just some of the people behind your project.
+      </p>
+    </div>
   </div>
 );
 
@@ -144,11 +140,10 @@ const AboutTeam = () => (
             <MemberCard member={member} priority={index === 0} />
           </Reveal>
         ))}
+        <Reveal as="li" delay={(team.length % 3) * 100} className={`${smSpan} ${lgSpan}`}>
+          <ManyMore />
+        </Reveal>
       </ul>
-
-      <Reveal>
-        <ManyMore />
-      </Reveal>
     </div>
   </section>
 );
