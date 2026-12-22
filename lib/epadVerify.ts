@@ -1,6 +1,7 @@
 import "server-only";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
+import { SIGNATURE_PNG_BASE64 } from "./epadSignature";
 
 /*
  * E-Pad on the server.
@@ -78,11 +79,10 @@ export async function isUnlocked() {
 }
 
 /**
- * The founder's digital signature, kept out of the repository and the public
- * assets: it lives in EPAD_SIGNATURE_PNG (a base64 PNG) and is put on the E-Pad
- * page and the verify page by the server.
+ * The founder's digital signature (lib/epadSignature.ts), put on the E-Pad page
+ * by the server. EPAD_SIGNATURE_PNG (a base64 PNG), if set, replaces it.
  */
 export function digitalSignature() {
-  const value = process.env.EPAD_SIGNATURE_PNG?.replace(/\s+/g, "");
-  return value ? `data:image/png;base64,${value}` : null;
+  const value = process.env.EPAD_SIGNATURE_PNG?.replace(/\s+/g, "") || SIGNATURE_PNG_BASE64;
+  return `data:image/png;base64,${value}`;
 }
