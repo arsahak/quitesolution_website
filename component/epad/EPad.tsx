@@ -71,6 +71,8 @@ type EPadState = {
   kind: DocKind;
   letters: Record<LetterKind, LetterData>;
   invoice: InvoiceData;
+  /** The invoice number was filled in by the E-Pad, not typed: it may move on to the next free one. */
+  autoNumber: boolean;
   signatory: Signatory;
 };
 
@@ -107,6 +109,7 @@ function freshState(): EPadState {
       letter: newLetter("letter"),
     },
     invoice: newInvoice(),
+    autoNumber: true,
     signatory: {
       name: "AR Sahak",
       title: "Founder & Chief Executive Officer",
@@ -133,6 +136,7 @@ function loadState(): EPadState {
     return {
       kind: DOC_TABS.some((tab) => tab.kind === saved.kind) ? (saved.kind as DocKind) : fresh.kind,
       letters,
+      autoNumber: saved.invoice ? saved.autoNumber === true : true,
       invoice: {
         ...fresh.invoice,
         ...saved.invoice,
@@ -215,7 +219,16 @@ function EPadEditor({ placeholderQr, digitalSignature }: EPadProps) {
     const timer = window.setTimeout(async () => {
       try {
         const result = await checkReference(refNo);
-        if (!cancelled) setRefCheck({ key: checkKey, result });
+        if (cancelled) return;
+        setRefCheck({ key: checkKey, result });
+        // A new invoice whose number was not typed by hand moves on to the next free number by itself.
+        if (result.ok && result.taken) {
+          setState((s) =>
+            s.kind === "invoice" && s.autoNumber && s.invoice.number.trim() === refNo
+              ? { ...s, invoice: { ...s.invoice, number: result.next } }
+              : s,
+          );
+        }
       } catch {
         if (!cancelled) setRefCheck({ key: checkKey, result: { ok: false, error: "Could not reach the server. Check your connection." } });
       }
@@ -279,7 +292,11 @@ function EPadEditor({ placeholderQr, digitalSignature }: EPadProps) {
   const setLetter = (k: LetterKind, patch: Partial<LetterData>) =>
     setState((s) => ({ ...s, letters: { ...s.letters, [k]: { ...s.letters[k], ...patch } } }));
   const setInvoice = (patch: Partial<InvoiceData>) =>
-    setState((s) => ({ ...s, invoice: { ...s.invoice, ...patch } }));
+    setState((s) => ({
+      ...s,
+      invoice: { ...s.invoice, ...patch },
+      autoNumber: patch.number === undefined ? s.autoNumber : false,
+    }));
   const setSignatory = (patch: Partial<Signatory>) =>
     setState((s) => ({ ...s, signatory: { ...s.signatory, ...patch } }));
   const setRef = (value: string) => {
@@ -297,9 +314,12 @@ function EPadEditor({ placeholderQr, digitalSignature }: EPadProps) {
     setConfirmReset(false);
     setState((s) =>
       s.kind === "invoice"
-        ? { ...s, invoice: newInvoice() }
+        ? { ...s, invoice: newInvoice(), autoNumber: true }
         : { ...s, letters: { ...s.letters, [s.kind]: newLetter(s.kind) } },
     );
+    setSaveNote(null);
+    // The number may be the same as before: check it again anyway.
+    setCheckRound((n) => n + 1);
   };
 
   const print = () => {
@@ -328,6 +348,15 @@ function EPadEditor({ placeholderQr, digitalSignature }: EPadProps) {
       let res = await saveDocument(record);
       if (!res.ok && res.conflict) {
         const d = res.document;
+        // An invoice number is never used twice: take the next free one instead of replacing.
+        if (kind === "invoice" || d.kind === "invoice") {
+          setRef(res.next);
+          setSaveNote({
+            ok: false,
+            text: `Not downloaded: ${d.refNo} is already used. The number is now ${res.next}. Check it and download again.`,
+          });
+          return;
+        }
         const used = [d.title, d.recipient, formatDate(d.issueDate)].filter(Boolean).join(" · ");
         const replace = window.confirm(
           `${d.refNo} is already used for another document:\n${used}\n\n` +
@@ -353,6 +382,8 @@ function EPadEditor({ placeholderQr, digitalSignature }: EPadProps) {
               ? `${res.document.refNo} now holds this version.`
               : `${res.document.refNo} was already saved with this content.`,
       });
+      // Issued: this number now belongs to this document.
+      if (kind === "invoice") setState((s) => ({ ...s, autoNumber: false }));
       setCheckRound((n) => n + 1);
     } catch {
       setSaveNote({ ok: false, text: "Could not reach the server. Check your connection." });

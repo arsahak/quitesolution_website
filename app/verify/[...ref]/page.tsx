@@ -23,7 +23,11 @@ async function lookup(refNo: string): Promise<Lookup> {
   try {
     // Never cached: a revoked document must show as revoked at once.
     const res = await fetch(`${EPAD_API}/public?ref=${encodeURIComponent(refNo)}`, { cache: "no-store" });
-    if (res.status === 404 || res.status === 422) return { found: false, reason: "missing" };
+    if (res.status === 404 || res.status === 422) {
+      // Only the API's own (JSON) answer means "no such document"; any other 404 means the API is not there.
+      const fromApi = res.headers.get("content-type")?.includes("application/json");
+      return { found: false, reason: fromApi ? "missing" : "offline" };
+    }
     if (!res.ok) return { found: false, reason: "offline" };
     const { data } = await res.json();
     return data ? { found: true, doc: data } : { found: false, reason: "missing" };

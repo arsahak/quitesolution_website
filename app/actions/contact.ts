@@ -1,6 +1,6 @@
 "use server";
 
-const API = `${process.env.NEXT_PUBLIC_API_URL || "https://arsahak-portfoliov2-backend.vercel.app"}/api/v1`;
+const API = `${process.env.NEXT_PUBLIC_API_URL || "https://api.arsahak.info"}/api/v1`;
 
 export type ContactInquiryInput = {
   name: string;

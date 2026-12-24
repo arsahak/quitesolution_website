@@ -24,7 +24,7 @@ const EPAD_PASSCODE = process.env.EPAD_PASSCODE || "875377";
 const EPAD_API_KEY = process.env.EPAD_API_KEY || "rpTKmOORXAfIOUzJX7z7WiP69CpNLo9K";
 
 /** EPAD_API_URL, if set, points only E-Pad at another API (for example a local one). */
-export const EPAD_API = `${process.env.EPAD_API_URL || process.env.NEXT_PUBLIC_API_URL || "https://arsahak-portfoliov2-backend.vercel.app"}/api/v1/epad`;
+export const EPAD_API = `${process.env.EPAD_API_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.arsahak.info"}/api/v1/epad`;
 
 const sha256 = (s: string) => createHash("sha256").update(s).digest();
 
